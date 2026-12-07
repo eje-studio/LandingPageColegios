@@ -289,6 +289,7 @@ nav > a:not(.nav-cta):hover::before { transform: scaleX(1); transform-origin: le
 }
 .hero-slide--matricula .hero-title-accent { font-size: 1.38em; line-height: .9; }
 .hero-slide--banda .hero-title-accent { font-size: .66em; margin-top: .22em; }
+.hero-slide--escolta .hero-title-accent { font-size: .56em; margin-top: .22em; line-height: 1.02; }
 .hero-title--anniversary { display: flex; align-items: center; gap: clamp(.75rem, 1.5vw, 1.35rem); text-transform: none; }
 .hero-number { font-size: clamp(4.2rem, 2.2rem + 5.8vw, 8.8rem); line-height: .85; letter-spacing: -.05em; }
 .hero-title-stack { font: 400 clamp(1.8rem, 1.05rem + 2.2vw, 3.35rem) / 1.02 var(--serif); letter-spacing: -.03em; }
@@ -349,7 +350,7 @@ nav > a:not(.nav-cta):hover::before { transform: scaleX(1); transform-origin: le
   gap: clamp(.55rem, 1.7vw, 1.5rem); min-height: 4.35rem;
   padding-block: .65rem clamp(1.35rem, 2.2vw, 2rem);
 }
-.hero-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.45rem, 1vw, 1rem); flex: 1; max-width: 36rem; }
+.hero-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.45rem, 1vw, 1rem); flex: 1; max-width: 44rem; }
 .hero-tab {
   display: grid; align-content: start; min-height: 3rem; padding: .45rem 0;
   border: 0; background: transparent; color: #c1ceef;
@@ -1227,7 +1228,7 @@ dialog::backdrop {
   .hero-actions { gap: .65rem; }
   .hero-cta, .hero-secondary { width: 100%; justify-content: center; }
   .hero-dock { flex-wrap: wrap; gap: .75rem; padding-block: .65rem 1.15rem; }
-  .hero-tabs { width: 100%; flex: 1 1 100%; }
+  .hero-tabs { width: 100%; flex: 1 1 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem .85rem; }
   .hero-transport { margin-inline-start: 0; }
   .niveles-list { gap: 2.5rem; }
   .niveles-list::before, .niveles-list::after { left: 1.05rem; top: .5rem; bottom: .5rem; }
