@@ -300,10 +300,56 @@
         <div class="stat"><strong class="stat-value">1.º</strong><p>puesto de la Banda DEA, <br>tricampeona 2026</p></div>
         <div class="stat"><strong class="stat-value">1.º</strong><p>puesto de la Escolta DEA, <br>tricampeón distrital 2026</p></div>
       </div>
-      <ul class="highlights-strip" role="list" aria-label="Pilares institucionales">
-        <li><svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg><span><strong>Educación en valores</strong> · Acompañamiento cercano a cada familia</span></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg><span><strong>Talleres y olimpiadas todo el año</strong> · Deporte, ajedrez, arte y cultura</span></li>
-      </ul>
+      <div class="motto-triptych" data-active-pillar="disciplina">
+        <div class="motto-banner">
+          <span class="motto-rule" aria-hidden="true"></span>
+          <div class="motto-crest-wrap">
+            <img class="motto-crest" src="assets/escudo-dios-es-amor.svg" alt="" width="323" height="409" loading="lazy">
+            <p class="motto-kicker">Lema institucional</p>
+          </div>
+          <span class="motto-rule" aria-hidden="true"></span>
+        </div>
+
+        <p class="motto-display" aria-label="Disciplina, Estudio y Triunfo">
+          <span class="motto-word-mask"><span class="motto-word is-lit" data-pillar-word="disciplina">Disciplina,</span></span>
+          <svg class="motto-star" aria-hidden="true"><use href="#i-burst"></use></svg>
+          <span class="motto-word-mask"><span class="motto-word" data-pillar-word="estudio">Estudio</span></span>
+          <svg class="motto-star" aria-hidden="true"><use href="#i-burst"></use></svg>
+          <span class="motto-word-mask"><span class="motto-word motto-word--accent" data-pillar-word="triunfo">y Triunfo.</span></span>
+        </p>
+
+        <div class="motto-panels" role="list" aria-label="Pilares del lema institucional">
+          <article class="motto-panel motto-panel--disciplina is-active" data-pillar="disciplina" tabindex="0" role="listitem">
+            <div class="motto-panel-top">
+              <span class="motto-num" aria-hidden="true">01</span>
+              <span class="motto-icon" aria-hidden="true"><svg class="icon"><use href="#i-trophy"></use></svg></span>
+            </div>
+            <h3>Disciplina</h3>
+            <p>Escolta y Banda DEA tricampeones 2026: orden, constancia y respeto en cada formación y actividad escolar.</p>
+            <span class="motto-tag">Escolta · Banda · Valores</span>
+          </article>
+
+          <article class="motto-panel motto-panel--estudio" data-pillar="estudio" tabindex="0" role="listitem">
+            <div class="motto-panel-top">
+              <span class="motto-num" aria-hidden="true">02</span>
+              <span class="motto-icon" aria-hidden="true"><svg class="icon"><use href="#i-cap"></use></svg></span>
+            </div>
+            <h3>Estudio</h3>
+            <p>Inicial, Primaria y Secundaria con bases sólidas en comunicación, ciencia, lógica y pensamiento crítico.</p>
+            <span class="motto-tag">Inicial · Primaria · Secundaria</span>
+          </article>
+
+          <article class="motto-panel motto-panel--triunfo" data-pillar="triunfo" tabindex="0" role="listitem">
+            <div class="motto-panel-top">
+              <span class="motto-num" aria-hidden="true">03</span>
+              <span class="motto-icon" aria-hidden="true"><svg class="icon"><use href="#i-spark"></use></svg></span>
+            </div>
+            <h3>Triunfo</h3>
+            <p>33 años formando generaciones en Ancón, con talleres por las tardes y fines de semana para crecer en comunidad.</p>
+            <a class="motto-link" href="#talleres">Explorar talleres <svg class="icon" aria-hidden="true"><use href="#i-arr"></use></svg></a>
+          </article>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -358,6 +404,156 @@
               </div>
             </details>
           </div>
+        </div>
+      </div>
+
+      <div class="workshops" id="talleres" aria-labelledby="talleres-heading">
+        <div class="workshops-head">
+          <div>
+            <p class="section-eyebrow">Tardes y fines de semana</p>
+            <h3 id="talleres-heading">Talleres que despiertan su <em>talento.</em></h3>
+            <p class="workshops-lead">Disciplinas deportivas, artísticas y cívicas para seguir aprendiendo y compitiendo fuera del horario regular de clases.</p>
+          </div>
+          <div class="workshops-filters" role="group" aria-label="Filtrar talleres por categoría">
+            <button class="workshop-filter" type="button" data-filter="all" aria-pressed="true">Todos <span>8</span></button>
+            <button class="workshop-filter" type="button" data-filter="deportes" aria-pressed="false">Deportes <span>4</span></button>
+            <button class="workshop-filter" type="button" data-filter="arte" aria-pressed="false">Arte, música y cívica <span>4</span></button>
+          </div>
+        </div>
+
+        <div class="workshops-grid">
+          <article class="workshop-card" data-category="deportes" data-accent="blue">
+            <button class="workshop-card-btn" type="button" data-workshop-src="assets/galeria/olimpiada-voley.webp" data-workshop-caption="Vóley · Competencias escolares, coordinación y trabajo en equipo.">
+              <span class="workshop-media">
+                <picture><source type="image/webp" srcset="assets/galeria/olimpiada-voley-640.webp 640w, assets/galeria/olimpiada-voley.webp 1000w" sizes="(max-width: 560px) 140px, (max-width: 1120px) 46vw, 22vw"><img src="assets/galeria/olimpiada-voley.jpg" alt="Estudiantes de primaria compitiendo en vóley durante la Semana de Olimpiada" width="1000" height="750" loading="lazy" decoding="async"></picture>
+              </span>
+              <span class="workshop-top">
+                <span class="workshop-pill">Deporte</span>
+                <span class="workshop-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span>
+              </span>
+              <span class="workshop-info">
+                <span class="workshop-title">Vóley</span>
+                <span class="workshop-desc">Competencias escolares, coordinación y trabajo en equipo.</span>
+              </span>
+            </button>
+          </article>
+
+          <article class="workshop-card" data-category="deportes" data-accent="blue">
+            <button class="workshop-card-btn" type="button" data-workshop-src="assets/galeria/dominadas-balon.webp" data-workshop-caption="Fútbol · Técnica con balón, juego limpio y espíritu deportivo.">
+              <span class="workshop-media">
+                <picture><source type="image/webp" srcset="assets/galeria/dominadas-balon-640.webp 640w, assets/galeria/dominadas-balon.webp 1000w" sizes="(max-width: 560px) 140px, (max-width: 1120px) 46vw, 22vw"><img src="assets/galeria/dominadas-balon.jpg" alt="Estudiantes participando en el concurso de dominadas de balón" width="1000" height="667" loading="lazy" decoding="async"></picture>
+              </span>
+              <span class="workshop-top">
+                <span class="workshop-pill">Deporte</span>
+                <span class="workshop-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span>
+              </span>
+              <span class="workshop-info">
+                <span class="workshop-title">Fútbol</span>
+                <span class="workshop-desc">Técnica con balón, juego limpio y espíritu deportivo.</span>
+              </span>
+            </button>
+          </article>
+
+          <article class="workshop-card" data-category="deportes" data-accent="green">
+            <button class="workshop-card-btn" type="button" data-workshop-src="assets/talleres/balonmano.webp" data-workshop-caption="Balonmano · Velocidad, estrategia colectiva y agilidad en cancha.">
+              <span class="workshop-media">
+                <picture><source type="image/webp" srcset="assets/talleres/balonmano-640.webp 640w, assets/talleres/balonmano.webp 1000w" sizes="(max-width: 560px) 140px, (max-width: 1120px) 46vw, 22vw"><img src="assets/talleres/balonmano.jpg" alt="Estudiantes practicando balonmano en la losa deportiva escolar" width="1000" height="562" loading="lazy" decoding="async"></picture>
+              </span>
+              <span class="workshop-top">
+                <span class="workshop-pill">Deporte</span>
+                <span class="workshop-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span>
+              </span>
+              <span class="workshop-info">
+                <span class="workshop-title">Balonmano</span>
+                <span class="workshop-desc">Velocidad, estrategia colectiva y agilidad en cancha.</span>
+              </span>
+            </button>
+          </article>
+
+          <article class="workshop-card" data-category="deportes" data-accent="green">
+            <button class="workshop-card-btn" type="button" data-workshop-src="assets/talleres/taekwondo.webp" data-workshop-caption="Taekwondo · Autocontrol, postura, respeto y confianza personal.">
+              <span class="workshop-media">
+                <picture><source type="image/webp" srcset="assets/talleres/taekwondo-640.webp 640w, assets/talleres/taekwondo.webp 1000w" sizes="(max-width: 560px) 140px, (max-width: 1120px) 46vw, 22vw"><img src="assets/talleres/taekwondo.jpg" alt="Estudiantes entrenando Taekwondo en el salón deportivo sobre tatami" width="1000" height="562" loading="lazy" decoding="async"></picture>
+              </span>
+              <span class="workshop-top">
+                <span class="workshop-pill">Disciplina marcial</span>
+                <span class="workshop-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span>
+              </span>
+              <span class="workshop-info">
+                <span class="workshop-title">Taekwondo</span>
+                <span class="workshop-desc">Autocontrol, postura, respeto y confianza personal.</span>
+              </span>
+            </button>
+          </article>
+
+          <article class="workshop-card" data-category="arte" data-accent="gold">
+            <button class="workshop-card-btn" type="button" data-workshop-src="assets/galeria/dia-del-folklore.webp" data-workshop-caption="Danza · Danzas folklóricas, ritmo y expresión cultural en comunidad.">
+              <span class="workshop-media">
+                <picture><source type="image/webp" srcset="assets/galeria/dia-del-folklore-640.webp 640w, assets/galeria/dia-del-folklore.webp 1000w" sizes="(max-width: 560px) 140px, (max-width: 1120px) 46vw, 22vw"><img src="assets/galeria/dia-del-folklore.jpg" alt="Estudiantes con trajes típicos peruanos celebrando el Día del Folklore" width="1000" height="667" loading="lazy" decoding="async"></picture>
+              </span>
+              <span class="workshop-top">
+                <span class="workshop-pill">Arte y cultura</span>
+                <span class="workshop-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span>
+              </span>
+              <span class="workshop-info">
+                <span class="workshop-title">Danza</span>
+                <span class="workshop-desc">Danzas folklóricas, ritmo y expresión cultural en comunidad.</span>
+              </span>
+            </button>
+          </article>
+
+          <article class="workshop-card" data-category="arte" data-accent="gold">
+            <button class="workshop-card-btn" type="button" data-workshop-src="assets/galeria/banda-escolar.webp" data-workshop-caption="Banda escolar · Formación musical de gala y primer puesto interescolar.">
+              <span class="workshop-media">
+                <picture><source type="image/webp" srcset="assets/galeria/banda-escolar-640.webp 640w, assets/galeria/banda-escolar.webp 1000w" sizes="(max-width: 560px) 140px, (max-width: 1120px) 46vw, 22vw"><img src="assets/galeria/banda-escolar.jpg" alt="Banda escolar DEA, primer puesto y tricampeona 2026" width="1000" height="667" loading="lazy" decoding="async"></picture>
+              </span>
+              <span class="workshop-top">
+                <span class="workshop-pill">Tricampeona 2026</span>
+                <span class="workshop-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span>
+              </span>
+              <span class="workshop-info">
+                <span class="workshop-title">Banda escolar</span>
+                <span class="workshop-desc">Formación musical de gala y primer puesto interescolar.</span>
+              </span>
+            </button>
+          </article>
+
+          <article class="workshop-card" data-category="arte" data-accent="gold">
+            <button class="workshop-card-btn" type="button" data-workshop-src="assets/galeria/escolta-desfile-ancon.webp" data-workshop-caption="Escolta · Marcha de honor, porte cívico y orgullo distrital en Ancón.">
+              <span class="workshop-media">
+                <picture><source type="image/webp" srcset="assets/galeria/escolta-desfile-ancon-640.webp 640w, assets/galeria/escolta-desfile-ancon.webp 1000w" sizes="(max-width: 560px) 140px, (max-width: 1120px) 46vw, 22vw"><img src="assets/galeria/escolta-desfile-ancon.jpg" alt="Escolta DEA tricampeona distrital en el desfile escolar de Ancón" width="1000" height="666" loading="lazy" decoding="async"></picture>
+              </span>
+              <span class="workshop-top">
+                <span class="workshop-pill">Tricampeón 2026</span>
+                <span class="workshop-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span>
+              </span>
+              <span class="workshop-info">
+                <span class="workshop-title">Escolta</span>
+                <span class="workshop-desc">Marcha de honor, porte cívico y orgullo distrital en Ancón.</span>
+              </span>
+            </button>
+          </article>
+
+          <article class="workshop-card" data-category="arte" data-accent="blue">
+            <button class="workshop-card-btn" type="button" data-workshop-src="assets/galeria/festival-canto.webp" data-workshop-caption="Música (instrumentos) y canto · Práctica con instrumentos musicales, canto y festivales escolares.">
+              <span class="workshop-media">
+                <picture><source type="image/webp" srcset="assets/galeria/festival-canto-640.webp 640w, assets/galeria/festival-canto.webp 1000w" sizes="(max-width: 560px) 140px, (max-width: 1120px) 46vw, 22vw"><img src="assets/galeria/festival-canto.jpg" alt="Estudiante participando en el festival escolar de canto" width="1000" height="667" loading="lazy" decoding="async"></picture>
+              </span>
+              <span class="workshop-top">
+                <span class="workshop-pill">Música y voz</span>
+                <span class="workshop-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span>
+              </span>
+              <span class="workshop-info">
+                <span class="workshop-title">Música (instrumentos) y canto</span>
+                <span class="workshop-desc">Práctica con instrumentos musicales, canto y festivales escolares.</span>
+              </span>
+            </button>
+          </article>
+        </div>
+
+        <div class="workshops-footer">
+          <p class="workshops-schedule-info"><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg><span><strong>Por las tardes y fines de semana</strong> · Espacios formativos fuera del horario regular de clases.</span></p>
+          <a class="hero-cta workshops-cta" href="#admision">Consultar horarios y vacantes<svg class="icon" aria-hidden="true"><use href="#i-arr"></use></svg></a>
         </div>
       </div>
     </div>
@@ -571,7 +767,7 @@
   <div class="container">
     <div class="footer-top">
       <div class="footer-cta">
-        <p class="footer-motto">Educamos con amor y valores.</p>
+        <p class="footer-motto">Disciplina, Estudio y Triunfo.</p>
         <a class="footer-admission" href="#admision">Admisión 2027 · Postula <span class="nowrap">aquí<svg class="icon" aria-hidden="true"><use href="#i-arr"></use></svg></span></a>
       </div>
       <ul class="footer-social" aria-label="Redes sociales">

@@ -346,24 +346,30 @@ const galleryItems = rows.flatMap((row) =>
     };
   })
 );
+let activeLightboxItems = galleryItems;
 let activeLightboxIndex = 0;
 
 function renderLightbox(index) {
-  if (!galleryItems.length || !lightboxImg) return;
-  activeLightboxIndex = (index + galleryItems.length) % galleryItems.length;
-  const item = galleryItems[activeLightboxIndex];
+  if (!activeLightboxItems.length || !lightboxImg) return;
+  activeLightboxIndex = (index + activeLightboxItems.length) % activeLightboxItems.length;
+  const item = activeLightboxItems[activeLightboxIndex];
   lightboxImg.src = item.src;
   lightboxImg.alt = item.alt;
   lightboxImg.hidden = false;
   if (lightboxCaption) lightboxCaption.textContent = item.caption;
-  if (lightboxCounter) lightboxCounter.textContent = `${activeLightboxIndex + 1} / ${galleryItems.length}`;
+  if (lightboxCounter) lightboxCounter.textContent = `${activeLightboxIndex + 1} / ${activeLightboxItems.length}`;
+}
+
+function openLightboxCollection(items, index = 0) {
+  if (!lightbox || typeof lightbox.showModal !== "function" || !items.length) return;
+  activeLightboxItems = items;
+  renderLightbox(index);
+  lightbox.showModal();
 }
 
 function openLightboxBySrc(src) {
-  if (!lightbox || typeof lightbox.showModal !== "function") return;
   const found = galleryItems.findIndex((item) => item.src === src);
-  renderLightbox(found >= 0 ? found : 0);
-  lightbox.showModal();
+  openLightboxCollection(galleryItems, found >= 0 ? found : 0);
 }
 
 lightboxPrev?.addEventListener("click", () => renderLightbox(activeLightboxIndex - 1));
@@ -885,8 +891,9 @@ updateHeader();
 /* ---------- Aparición suave (solo elementos bajo el viewport) ---------- */
 if (!reducedMotion.matches && "IntersectionObserver" in window) {
   const revealGroups = [
-    [".niveles-head"], [".numbers-head"], [".stat", 0.06], [".highlights-strip li", 0.06],
-    [".proposal-head"], [".proposal-stage"], [".pillars-accordion details", 0.05], [".gallery-head"],
+    [".niveles-head"], [".numbers-head"], [".stat", 0.06], [".motto-triptych"], [".motto-panel", 0.09],
+    [".proposal-head"], [".proposal-stage"], [".pillars-accordion details", 0.05],
+    [".workshops-head"], [".workshop-card", 0.05], [".workshops-footer"], [".gallery-head"],
     [".journey-head"], [".step-card", 0.06], [".voice-card", 0.06],
     [".admission-copy"], [".admission-card"]
   ];
@@ -909,25 +916,138 @@ if (!reducedMotion.matches && "IntersectionObserver" in window) {
   });
 }
 
-/* ---------- Inclinación 3D sutil en fotos de niveles (solo mouse) ---------- */
+/* ---------- Tríptico del lema institucional ---------- */
+const mottoTriptych = document.querySelector(".motto-triptych");
+if (mottoTriptych) {
+  const mottoPanels = Array.from(mottoTriptych.querySelectorAll(".motto-panel"));
+  const mottoWords = Array.from(mottoTriptych.querySelectorAll("[data-pillar-word]"));
+
+  function activatePillar(pillar) {
+    if (!pillar) return;
+    mottoTriptych.dataset.activePillar = pillar;
+    mottoPanels.forEach((panel) => {
+      panel.classList.toggle("is-active", panel.dataset.pillar === pillar);
+    });
+    mottoWords.forEach((word) => {
+      word.classList.toggle("is-lit", word.dataset.pillarWord === pillar);
+    });
+  }
+
+  mottoPanels.forEach((panel) => {
+    panel.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "mouse") activatePillar(panel.dataset.pillar);
+    });
+    panel.addEventListener("focusin", () => activatePillar(panel.dataset.pillar));
+    panel.addEventListener("click", () => activatePillar(panel.dataset.pillar));
+  });
+}
+
+/* ---------- Explorador interactivo de talleres ---------- */
+const workshopsSection = document.querySelector("#talleres");
+if (workshopsSection) {
+  const filterButtons = Array.from(workshopsSection.querySelectorAll(".workshop-filter"));
+  const workshopCards = Array.from(workshopsSection.querySelectorAll(".workshop-card"));
+  let cardAnimations = [];
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const filter = btn.dataset.filter || "all";
+      filterButtons.forEach((other) => other.setAttribute("aria-pressed", String(other === btn)));
+
+      cardAnimations.forEach((anim) => anim.cancel());
+      cardAnimations = [];
+
+      const visibleCards = [];
+      workshopCards.forEach((card) => {
+        const show = filter === "all" || card.dataset.category === filter;
+        card.hidden = !show;
+        if (show) visibleCards.push(card);
+      });
+
+      if (!reducedMotion.matches) {
+        visibleCards.forEach((card, idx) => {
+          const anim = card.animate(
+            [{ opacity: 0, transform: "translateY(14px) scale(.97)" }, { opacity: 1, transform: "none" }],
+            { duration: 360, delay: idx * 48, easing: "cubic-bezier(.2, .7, .2, 1)", fill: "backwards" }
+          );
+          cardAnimations.push(anim);
+        });
+      }
+    });
+  });
+
+  workshopsSection.addEventListener("click", (event) => {
+    const cardBtn = event.target.closest("[data-workshop-src]");
+    if (!cardBtn) return;
+    const visibleButtons = workshopCards
+      .filter((card) => !card.hidden)
+      .map((card) => card.querySelector("[data-workshop-src]"))
+      .filter(Boolean);
+    const items = visibleButtons.map((itemBtn) => {
+      const img = itemBtn.querySelector("img");
+      return {
+        src: itemBtn.dataset.workshopSrc || img?.getAttribute("src") || "",
+        caption: itemBtn.dataset.workshopCaption || img?.alt || "",
+        alt: img?.alt || ""
+      };
+    });
+    const clickedIdx = visibleButtons.indexOf(cardBtn);
+    openLightboxCollection(items, clickedIdx >= 0 ? clickedIdx : 0);
+  });
+}
+
+/* ---------- Inclinación 3D sutil en fotos de niveles, talleres y galería (solo mouse) ---------- */
 const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-document.querySelectorAll(".nivel-media").forEach((media) => {
+const tiltVars = ["--rx", "--ry", "--gx", "--gy"];
+
+function applyCardTilt(element, event, range = 7) {
+  const rect = element.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  const x = (event.clientX - rect.left) / rect.width;
+  const y = (event.clientY - rect.top) / rect.height;
+  element.classList.add("is-tilting");
+  element.style.setProperty("--ry", `${((x - 0.5) * range).toFixed(2)}deg`);
+  element.style.setProperty("--rx", `${((0.5 - y) * range).toFixed(2)}deg`);
+  element.style.setProperty("--gx", `${(x * 100).toFixed(1)}%`);
+  element.style.setProperty("--gy", `${(y * 100).toFixed(1)}%`);
+}
+
+function resetCardTilt(element) {
+  if (!element) return;
+  element.classList.remove("is-tilting");
+  tiltVars.forEach((name) => element.style.removeProperty(name));
+}
+
+document.querySelectorAll(".nivel-media, .workshop-card-btn").forEach((media) => {
   media.addEventListener("pointermove", (event) => {
     if (!finePointer.matches || reducedMotion.matches || media.closest(".is-pending")) return;
-    const rect = media.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width;
-    const y = (event.clientY - rect.top) / rect.height;
-    media.classList.add("is-tilting");
-    media.style.setProperty("--ry", `${((x - 0.5) * 7).toFixed(2)}deg`);
-    media.style.setProperty("--rx", `${((0.5 - y) * 7).toFixed(2)}deg`);
-    media.style.setProperty("--gx", `${(x * 100).toFixed(1)}%`);
-    media.style.setProperty("--gy", `${(y * 100).toFixed(1)}%`);
+    applyCardTilt(media, event, 7);
   });
-  media.addEventListener("pointerleave", () => {
-    media.classList.remove("is-tilting");
-    ["--rx", "--ry", "--gx", "--gy"].forEach((name) => media.style.removeProperty(name));
-  });
+  media.addEventListener("pointerleave", () => resetCardTilt(media));
 });
+
+if (gallery) {
+  let activeTiltTile = null;
+  gallery.addEventListener("pointermove", (event) => {
+    if (!finePointer.matches || reducedMotion.matches || gallery.classList.contains("is-dragging")) {
+      resetCardTilt(activeTiltTile);
+      activeTiltTile = null;
+      return;
+    }
+    const tile = event.target.closest(".tile");
+    if (tile !== activeTiltTile) {
+      resetCardTilt(activeTiltTile);
+      activeTiltTile = tile;
+    }
+    if (tile) applyCardTilt(tile, event, 6);
+  });
+  const clearTileTilt = () => {
+    resetCardTilt(activeTiltTile);
+    activeTiltTile = null;
+  };
+  gallery.addEventListener("pointerleave", clearTileTilt);
+  gallery.addEventListener("pointerdown", clearTileTilt);
+}
 
 /* ---------- WhatsApp flotante: se oculta mientras el formulario está a la vista ---------- */
 const whatsappFloat = document.querySelector(".whatsapp-float");

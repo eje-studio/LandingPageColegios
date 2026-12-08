@@ -42,7 +42,7 @@ Landing de admisión del Colegio Dios es Amor (Ancón, Lima, Perú). Debe transm
 - Nombre: Colegio Dios es Amor (también "DEA"; comunidad "diosamorsina").
 - Escudo oficial: `assets/escudo-dios-es-amor.svg`.
 - Colores del escudo, uniforme y banners: azul institucional, dorado, verde y rojo.
-- Lema en uso: "Formamos con amor, disciplina y valores para la vida."
+- Lema oficial: "Disciplina, Estudio y Triunfo." (y entradilla de portada: "Formamos con amor, disciplina y valores para la vida.")
 - Las fotos públicas de Facebook se usan **con su cintillo**, porque identifica la actividad. No se recortan.
 
 ## Evidence on Hand
