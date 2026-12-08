@@ -69,15 +69,31 @@ if (!Object.hasOwn(HTMLDetailsElement.prototype, "name")) {
 
 /* ---------- Carrusel de portada ---------- */
 const hero = document.querySelector(".hero");
+const heroSlidesWrap = hero.querySelector(".hero-slides");
 const heroSlides = Array.from(hero.querySelectorAll(".hero-slide"));
 const heroTabs = Array.from(hero.querySelectorAll(".hero-tab"));
 const heroControls = document.querySelector("#hero-controls");
 const heroPlay = document.querySelector("#hero-play");
 const heroStatus = document.querySelector("#hero-status");
 let heroIndex = 0;
-let heroPlaying = !reducedMotion.matches;
-let heroVisible = false;
+let heroPlaying = true;
+let heroVisible = true;
 let heroProgress;
+let heroAnimations = [];
+let heroLeaveTimer = 0;
+
+function syncHeroTabs() {
+  heroTabs.forEach((tab, index) => {
+    tab.setAttribute("aria-current", String(index === heroIndex));
+    tab.dataset.seen = index < heroIndex ? "true" : "false";
+  });
+}
+
+function preloadHeroSlide(index) {
+  const next = heroSlides[(index + 1) % heroSlides.length];
+  const img = next?.querySelector("img[loading='lazy']");
+  if (img) img.removeAttribute("loading");
+}
 
 function syncHeroPlayback() {
   const label = heroPlaying ? "Pausar la portada" : "Reproducir la portada";
@@ -90,55 +106,161 @@ function syncHeroPlayback() {
     return;
   }
 
+  if (heroProgress && heroProgress.playState === "finished") {
+    heroProgress = undefined;
+  }
+
   if (!heroProgress) {
     const indicator = heroTabs[heroIndex].querySelector(".hero-track > span");
     heroProgress = indicator.animate(
       [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
-      { duration: 9000, fill: "both" }
+      { duration: 7000, fill: "both" }
     );
     heroProgress.onfinish = () => showHeroSlide(heroIndex + 1);
   }
   heroProgress.play();
 }
 
+function clearHeroTransitions(keepA, keepB) {
+  window.clearTimeout(heroLeaveTimer);
+  heroLeaveTimer = 0;
+  heroAnimations.forEach((anim) => anim.cancel());
+  heroAnimations = [];
+  heroSlides.forEach((slide) => {
+    slide.classList.remove("is-leaving", "is-entering");
+    if (slide !== keepA && slide !== keepB) slide.hidden = true;
+  });
+}
+
 function showHeroSlide(index, manual = false) {
-  heroProgress?.cancel();
-  heroProgress = undefined;
-  heroSlides[heroIndex].hidden = true;
-  heroTabs[heroIndex].setAttribute("aria-current", "false");
-  heroIndex = (index + heroSlides.length) % heroSlides.length;
-  heroSlides[heroIndex].hidden = false;
-  heroTabs[heroIndex].setAttribute("aria-current", "true");
-  if (manual) {
-    heroPlaying = false;
-    heroStatus.textContent = heroSlides[heroIndex].getAttribute("aria-label");
+  const targetIndex = (index + heroSlides.length) % heroSlides.length;
+  if (targetIndex === heroIndex) return;
+
+  if (heroProgress) {
+    heroProgress.onfinish = null;
+    heroProgress.cancel();
+    heroProgress = undefined;
   }
+
+  const prevSlide = heroSlides[heroIndex];
+  const nextSlide = heroSlides[targetIndex];
+  clearHeroTransitions(prevSlide, nextSlide);
+
+  heroIndex = targetIndex;
+
+  syncHeroTabs();
+  preloadHeroSlide(heroIndex);
+
+  if (manual) {
+    heroStatus.textContent = nextSlide.getAttribute("aria-label") || "";
+  }
+
+  if (reducedMotion.matches) {
+    prevSlide.hidden = true;
+    nextSlide.hidden = false;
+    syncHeroPlayback();
+    return;
+  }
+
+  prevSlide.hidden = false;
+  prevSlide.classList.add("is-leaving");
+  nextSlide.hidden = false;
+  nextSlide.classList.add("is-entering");
+
+  const mobile = window.matchMedia("(max-width: 860px)").matches;
+  const fromClip = mobile ? "polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%)" : "polygon(115% 0%, 115% 0%, 100% 100%, 100% 100%)";
+  const toClip = mobile ? "polygon(0% 0%, 100% 0%, 100% 86%, 0% 100%)" : "polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%)";
+
+  const photoEl = nextSlide.querySelector(".hero-photo");
+  let settled = false;
+  const finishTransition = () => {
+    if (settled) return;
+    settled = true;
+    window.clearTimeout(heroLeaveTimer);
+    prevSlide.classList.remove("is-leaving");
+    prevSlide.hidden = true;
+    nextSlide.classList.remove("is-entering");
+  };
+
+  if (photoEl) {
+    const photoAnim = photoEl.animate(
+      [{ clipPath: fromClip }, { clipPath: toClip }],
+      { duration: 700, delay: 120, easing: "cubic-bezier(.2, .7, .2, 1)", fill: "backwards" }
+    );
+    photoAnim.onfinish = finishTransition;
+    heroAnimations.push(photoAnim);
+  }
+  heroLeaveTimer = window.setTimeout(finishTransition, 860);
+
+  nextSlide.querySelectorAll(".hero-line > span").forEach((lineSpan, lineIdx) => {
+    const lineAnim = lineSpan.animate(
+      [{ transform: "translateY(105%)" }, { transform: "translateY(0%)" }],
+      { duration: 560, delay: 100 + lineIdx * 80, easing: "cubic-bezier(.2, .7, .2, 1)", fill: "backwards" }
+    );
+    heroAnimations.push(lineAnim);
+  });
+
+  nextSlide.querySelectorAll(".hero-eyebrow, .hero-lead, .hero-text, .hero-actions, .hero-meta").forEach((block, blockIdx) => {
+    const blockAnim = block.animate(
+      [{ opacity: 0, transform: "translateY(1rem)" }, { opacity: 1, transform: "translateY(0)" }],
+      { duration: 480, delay: 220 + blockIdx * 70, easing: "cubic-bezier(.2, .7, .2, 1)", fill: "backwards" }
+    );
+    heroAnimations.push(blockAnim);
+  });
+
   syncHeroPlayback();
 }
 
 heroTabs.forEach((tab, index) => {
   tab.addEventListener("click", () => showHeroSlide(index, true));
   tab.addEventListener("keydown", (event) => {
-    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+    let target = null;
+    if (event.key === "ArrowRight") target = index + 1;
+    else if (event.key === "ArrowLeft") target = index - 1;
+    else if (event.key === "Home") target = 0;
+    else if (event.key === "End") target = heroTabs.length - 1;
+    if (target === null) return;
     event.preventDefault();
-    showHeroSlide(index + (event.key === "ArrowRight" ? 1 : -1), true);
+    showHeroSlide(target, true);
     heroTabs[heroIndex].focus();
   });
 });
+
 document.querySelector("#hero-next")?.addEventListener("click", () => showHeroSlide(heroIndex + 1, true));
 heroPlay?.addEventListener("click", () => {
   heroPlaying = !heroPlaying;
   syncHeroPlayback();
 });
-document.addEventListener("visibilitychange", syncHeroPlayback);
-reducedMotion.addEventListener("change", () => {
-  heroPlaying = !reducedMotion.matches;
-  syncHeroPlayback();
+
+// Gesto horizontal táctil sobre la foto de portada (> 50 px) sin bloquear scroll vertical
+let heroSwipe = null;
+heroSlidesWrap?.addEventListener("pointerdown", (event) => {
+  if (!event.isPrimary || event.button > 0) return;
+  if (!event.target.closest(".hero-photo") || event.target.closest("a, button")) return;
+  heroSwipe = { id: event.pointerId, x: event.clientX, y: event.clientY };
 });
+heroSlidesWrap?.addEventListener("pointerup", (event) => {
+  if (!heroSwipe || event.pointerId !== heroSwipe.id) return;
+  const dx = event.clientX - heroSwipe.x;
+  const dy = event.clientY - heroSwipe.y;
+  heroSwipe = null;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+    showHeroSlide(dx < 0 ? heroIndex + 1 : heroIndex - 1, true);
+  }
+});
+heroSlidesWrap?.addEventListener("pointercancel", () => {
+  heroSwipe = null;
+});
+
+document.addEventListener("visibilitychange", syncHeroPlayback);
+reducedMotion.addEventListener("change", syncHeroPlayback);
 new IntersectionObserver(([entry]) => {
   heroVisible = entry.isIntersecting;
+  if (entry.isIntersecting) preloadHeroSlide(heroIndex);
   syncHeroPlayback();
 }, { threshold: 0.25 }).observe(hero);
+
+syncHeroTabs();
 heroControls.hidden = false;
 syncHeroPlayback();
 
@@ -176,6 +298,7 @@ if (pillarsAccordion && proposalPhoto && proposalStage) {
 
     clearTimeout(swapTimer);
     if (reducedMotion.matches) {
+      proposalPhoto.srcset = `${photo.replace(/\.webp$/, "-640.webp")} 640w, ${photo} 1000w`;
       proposalPhoto.src = photo;
       proposalPhoto.alt = alt || "";
       if (proposalBadge) proposalBadge.textContent = badge || "";
@@ -185,6 +308,7 @@ if (pillarsAccordion && proposalPhoto && proposalStage) {
 
     proposalStage.classList.add("is-switching");
     swapTimer = window.setTimeout(() => {
+      proposalPhoto.srcset = `${photo.replace(/\.webp$/, "-640.webp")} 640w, ${photo} 1000w`;
       proposalPhoto.src = photo;
       proposalPhoto.alt = alt || "";
       if (proposalBadge) proposalBadge.textContent = badge || "";
@@ -428,12 +552,23 @@ document.addEventListener("visibilitychange", syncLoop);
 rows.forEach(measure);
 
 /* ---------- Formulario de Admisión 2 pasos + Pre-selección por nivel ---------- */
+// URL del Web App de Google Apps Script que guarda los registros en Google Sheets.
+// Mientras esté vacía, el registro se envía por WhatsApp (ver INTEGRACION-FORMULARIO.md).
+const REGISTRATION_ENDPOINT = "";
+const ADMISSION_WHATSAPP = "51985791255";
+
 const admissionForm = document.querySelector("#admission-form");
 const formSteps = admissionForm.querySelectorAll(".form-step");
 const formSuccess = document.querySelector("#form-success");
 const formLive = document.querySelector("#form-live");
 const formProgressBar = document.querySelector("#form-progressbar");
 const formWaLink = document.querySelector("#form-wa-link");
+const formWaLabel = document.querySelector("#form-wa-label");
+const formError = document.querySelector("#form-error");
+const formErrorWa = document.querySelector("#form-error-wa");
+const formSubmit = document.querySelector("#form-submit");
+const formSubmitLabel = document.querySelector("#form-submit-label");
+const formSubmitHint = document.querySelector("#form-submit-hint");
 const levelSelect = document.querySelector("#nivel");
 const gradeSelect = document.querySelector("#grado");
 const stepTitles = ["Datos del apoderado", "Datos del estudiante"];
@@ -442,15 +577,22 @@ const gradesByLevel = {
   Primaria: ["1.º grado", "2.º grado", "3.º grado", "4.º grado", "5.º grado", "6.º grado"],
   Secundaria: ["1.º grado", "2.º grado", "3.º grado", "4.º grado", "5.º grado"]
 };
+const sendsByWhatsApp = !REGISTRATION_ENDPOINT;
+const submitText = sendsByWhatsApp ? "Enviar por WhatsApp" : "Enviar registro";
 let currentStep = 1;
+
+formSubmitLabel.textContent = submitText;
+if (formSubmitHint) formSubmitHint.hidden = !sendsByWhatsApp;
 
 function cleanPhone(value) {
   return value.replace(/\D/g, "");
 }
+function formatPhone(digits) {
+  return digits.replace(/(\d{3})(\d{3})(\d{3})/, "$1 $2 $3");
+}
 function fieldIsValid(control) {
   if (control.type === "checkbox") return control.checked;
   if (control.id === "celular") return /^9\d{8}$/.test(cleanPhone(control.value));
-  if (control.type === "email") return control.value.trim() === "" || control.checkValidity();
   if (control.required) return control.value.trim() !== "";
   return true;
 }
@@ -474,7 +616,7 @@ function validateStep(step) {
   if (firstInvalid) firstInvalid.focus();
   return !firstInvalid;
 }
-function showStep(step) {
+function showStep(step, { focus = true } = {}) {
   currentStep = step;
   formSteps.forEach((fieldset) => {
     fieldset.hidden = Number(fieldset.dataset.step) !== step;
@@ -485,7 +627,7 @@ function showStep(step) {
   document.querySelector("#form-bar").style.width = `${(step / stepTitles.length) * 100}%`;
   formProgressBar?.setAttribute("aria-valuenow", String(step));
   if (formLive) formLive.textContent = `Paso ${step} de ${stepTitles.length}: ${stepTitles[step - 1]}`;
-  formSteps[step - 1].querySelector("input, select")?.focus();
+  if (focus) formSteps[step - 1].querySelector("input, select")?.focus();
 }
 function populateGrades() {
   const emptyOption = new Option("Selecciona grado o edad", "", true, true);
@@ -502,6 +644,31 @@ function populateGrades() {
     });
     gradeSelect.replaceChildren(emptyOption, ...groups);
   }
+}
+function whatsappUrl(data) {
+  const levelInfo = [data.nivel, data.grado].filter(Boolean).join(" · ");
+  const lines = [
+    "Hola, quiero registrar una solicitud de Admisión 2027:",
+    `• Apoderado: ${data.nombre} ${data.apellido}`,
+    `• Celular: ${formatPhone(data.celular)}`,
+    `• Estudiante: ${data.estudiante}`,
+    levelInfo ? `• Nivel / Grado: ${levelInfo}` : null
+  ].filter(Boolean);
+  return `https://wa.me/${ADMISSION_WHATSAPP}?text=${encodeURIComponent(lines.join("\n"))}`;
+}
+function readForm() {
+  const raw = Object.fromEntries(new FormData(admissionForm));
+  return {
+    nombre: (raw.nombre || "").trim(),
+    apellido: (raw.apellido || "").trim(),
+    celular: cleanPhone(raw.celular || ""),
+    estudiante: (raw.estudiante || "").trim(),
+    nivel: raw.nivel || "",
+    grado: raw.grado || "",
+    consentimiento: raw.consentimiento ? "Sí" : "No",
+    origen: "Landing Admisión 2027",
+    fecha: new Date().toISOString()
+  };
 }
 
 admissionForm.querySelectorAll("input, select").forEach((control) => {
@@ -521,13 +688,10 @@ document.querySelector("#celular").addEventListener("input", (event) => {
   event.target.value = digits.replace(/^(\d{3})(\d{1,3})?(\d{1,3})?$/, (_, a, b, c) => [a, b, c].filter(Boolean).join(" "));
 });
 
-levelSelect.addEventListener("change", () => {
-  populateGrades();
-  gradeSelect.closest(".field")?.classList.remove("is-invalid");
-});
+levelSelect.addEventListener("change", populateGrades);
 populateGrades();
 
-// Pre-selección de nivel desde los enlaces de #niveles
+// Pre-selección de nivel desde los enlaces de #niveles y del footer
 document.querySelectorAll("[data-prefill-level]").forEach((link) => {
   link.addEventListener("click", () => {
     const level = link.dataset.prefillLevel;
@@ -542,9 +706,38 @@ document.querySelector("#form-next").addEventListener("click", () => {
 });
 document.querySelector("#form-back").addEventListener("click", () => showStep(1));
 
-// Punto de conexión: aquí se enviarán los datos al backend/servicio que elija el colegio
-async function submitRegistration(registration) {
-  return registration;
+async function sendToSheet(data) {
+  // Petición "simple" (sin preflight) para el Web App de Apps Script.
+  const response = await fetch(REGISTRATION_ENDPOINT, {
+    method: "POST",
+    body: new URLSearchParams(data)
+  });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const result = await response.json().catch(() => ({}));
+  if (result.ok === false) throw new Error(result.error || "Registro rechazado");
+}
+
+function showSuccess(data, { viaWhatsApp }) {
+  const levelInfo = [data.nivel, data.grado].filter(Boolean).join(" · ");
+  const forLevel = levelInfo ? ` para ${levelInfo}` : "";
+  const url = whatsappUrl(data);
+  formWaLink.href = url;
+
+  if (viaWhatsApp) {
+    document.querySelector("#form-success-title").textContent = `Falta un paso, ${data.nombre}`;
+    document.querySelector("#form-success-text").textContent =
+      `Abrimos WhatsApp con la solicitud de ${data.estudiante}${forLevel}. Toca «Enviar» en WhatsApp para que el equipo de admisión la reciba. ¿No se abrió? Usa el botón de abajo.`;
+    formWaLabel.textContent = "Abrir WhatsApp otra vez";
+  } else {
+    document.querySelector("#form-success-title").textContent = `¡Gracias, ${data.nombre}!`;
+    document.querySelector("#form-success-text").textContent =
+      `Recibimos el registro de ${data.estudiante}${forLevel}. El equipo de admisión te llamará o escribirá al ${formatPhone(data.celular)}.`;
+    formWaLabel.textContent = "Escribirnos también por WhatsApp";
+  }
+  admissionForm.hidden = true;
+  formSuccess.hidden = false;
+  formSuccess.focus();
+  if (formLive) formLive.textContent = document.querySelector("#form-success-title").textContent;
 }
 
 admissionForm.addEventListener("submit", async (event) => {
@@ -555,46 +748,42 @@ admissionForm.addEventListener("submit", async (event) => {
   }
   if (!validateStep(2)) return;
 
-  const submitButton = admissionForm.querySelector('button[type="submit"]');
-  const data = Object.fromEntries(new FormData(admissionForm));
-  data.celular = cleanPhone(data.celular);
-  submitButton.disabled = true;
+  const data = readForm();
+  formError.hidden = true;
 
+  if (sendsByWhatsApp) {
+    // Se abre en el mismo gesto del usuario para que el navegador no lo bloquee.
+    window.open(whatsappUrl(data), "_blank", "noopener");
+    showSuccess(data, { viaWhatsApp: true });
+    return;
+  }
+
+  formSubmit.disabled = true;
+  formSubmit.setAttribute("aria-busy", "true");
+  formSubmitLabel.textContent = "Enviando…";
   try {
-    await submitRegistration(data);
-    const phoneFormatted = data.celular.replace(/(\d{3})(\d{3})(\d{3})/, "$1 $2 $3");
-    const levelInfo = [data.nivel, data.grado].filter(Boolean).join(" · ");
-    const forLevel = levelInfo ? ` para ${levelInfo}` : "";
-
-    document.querySelector("#form-success-title").textContent = `¡Gracias, ${data.nombre.trim()}!`;
-    document.querySelector("#form-success-text").textContent =
-      `Registramos a ${data.estudiante.trim()}${forLevel}. Nuestro equipo de admisión se comunicará contigo al ${phoneFormatted}.`;
-
-    if (formWaLink) {
-      const msg = [
-        "Hola, acabo de registrar una solicitud de Admisión 2027:",
-        `• Apoderado: ${data.nombre.trim()} ${data.apellido.trim()}`,
-        `• Celular: ${phoneFormatted}`,
-        `• Estudiante: ${data.estudiante.trim()}`,
-        levelInfo ? `• Nivel / Grado: ${levelInfo}` : null
-      ].filter(Boolean).join("\n");
-      formWaLink.href = `https://wa.me/51985791255?text=${encodeURIComponent(msg)}`;
-    }
-
-    admissionForm.hidden = true;
-    formSuccess.hidden = false;
-    formSuccess.focus();
+    await sendToSheet(data);
+    showSuccess(data, { viaWhatsApp: false });
+  } catch (error) {
+    console.error("No se pudo enviar el registro:", error);
+    formErrorWa.href = whatsappUrl(data);
+    formError.hidden = false;
+    if (formLive) formLive.textContent = "No pudimos enviar tu registro. Inténtalo otra vez o envíalo por WhatsApp.";
   } finally {
-    submitButton.disabled = false;
+    formSubmit.disabled = false;
+    formSubmit.removeAttribute("aria-busy");
+    formSubmitLabel.textContent = submitText;
   }
 });
 
+// Registrar a otro estudiante: conserva al apoderado y deja elegir un nivel nuevo.
 document.querySelector("#form-reset").addEventListener("click", () => {
-  const guardian = ["nombre", "apellido", "celular", "nivel"].map((id) => [id, document.querySelector(`#${id}`).value]);
+  const guardian = ["nombre", "apellido", "celular"].map((id) => [id, document.querySelector(`#${id}`).value]);
   admissionForm.reset();
   guardian.forEach(([id, value]) => { document.querySelector(`#${id}`).value = value; });
   document.querySelector("#consentimiento").checked = true;
   populateGrades();
+  formError.hidden = true;
   formSuccess.hidden = true;
   admissionForm.hidden = false;
   showStep(2);
@@ -739,3 +928,12 @@ document.querySelectorAll(".nivel-media").forEach((media) => {
     ["--rx", "--ry", "--gx", "--gy"].forEach((name) => media.style.removeProperty(name));
   });
 });
+
+/* ---------- WhatsApp flotante: se oculta mientras el formulario está a la vista ---------- */
+const whatsappFloat = document.querySelector(".whatsapp-float");
+const admissionSection = document.querySelector("#admision");
+if (whatsappFloat && admissionSection && "IntersectionObserver" in window) {
+  new IntersectionObserver(([entry]) => {
+    whatsappFloat.classList.toggle("is-hidden", entry.isIntersecting);
+  }, { threshold: 0.15 }).observe(admissionSection);
+}
