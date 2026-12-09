@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1a4a">
+  <meta name="description" content="Libro de Reclamaciones del Colegio Dios es Amor de Ancón.">
+  <title>Libro de Reclamaciones · Colegio Dios es Amor</title>
+  <link rel="icon" href="assets/escudo-dios-es-amor.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="libro-de-reclamaciones.js" defer></script>
+</head>
+<body class="libro-page">
+<a class="skip" href="#contenido">Ir al contenido principal</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="Colegio Dios es Amor de Ancón, volver a la portada">
+      <img class="brand-mark" src="assets/escudo-dios-es-amor.svg" alt="" width="323" height="409">
+      <span class="brand-type"><span>Colegio · Ancón</span>Dios es Amor</span>
+    </a>
+    <a class="legal-back" href="index.html">Volver a la portada</a>
+  </div>
+</header>
+
+<main id="contenido" class="container legal libro" tabindex="-1">
+  <h1>Libro de Reclamaciones</h1>
+  <p class="libro-intro legal-lead">Presenta un reclamo o una queja ante el colegio. Una vez registrado, podrás imprimir la hoja o guardarla como PDF y recibir una copia por correo.</p>
+
+  <dl class="libro-proveedor" aria-label="Datos del proveedor">
+    <div><dt>Razón social</dt><dd>CEGNE DIOS ES AMOR</dd></div>
+    <div><dt>RUC</dt><dd>20217403228</dd></div>
+    <div><dt>Dirección</dt><dd>Mz. D, Lt. 8, Carlos Manuel Cox, Ancón, Lima</dd></div>
+  </dl>
+
+  <section id="libro-encabezado" class="libro-encabezado" aria-labelledby="libro-hoja-titulo" tabindex="-1">
+    <h2 id="libro-hoja-titulo">Hoja de Reclamación</h2>
+    <dl class="libro-registro">
+      <div><dt>Número correlativo de la hoja</dt><dd id="libro-registro-codigo">Pendiente de asignación</dd></div>
+      <div><dt>Fecha de presentación (Perú)</dt><dd id="libro-registro-fecha">Pendiente de confirmación</dd></div>
+    </dl>
+    <p id="libro-registro-nota" class="libro-ayuda">La fecha y el número de hoja se confirman al registrar el reclamo o la queja.</p>
+  </section>
+
+  <p id="libro-disponibilidad" class="libro-aviso" role="status">El envío en línea se habilitará cuando se conecte el servicio de recepción.</p>
+
+  <form id="libro-formulario" class="libro-form" method="post" autocomplete="on">
+    <p class="libro-ayuda">Los campos marcados con * son obligatorios.</p>
+    <fieldset class="form-step libro-seccion">
+      <legend>Tipo de registro *</legend>
+      <div class="form-grid">
+        <label class="libro-tipo">
+          <input type="radio" name="tipo" value="reclamo" required aria-describedby="libro-tipo-reclamo">
+          <span><strong>Reclamo</strong><span id="libro-tipo-reclamo">Disconformidad con el servicio educativo, un cobro o un producto.</span></span>
+        </label>
+        <label class="libro-tipo">
+          <input type="radio" name="tipo" value="queja" required aria-describedby="libro-tipo-queja">
+          <span><strong>Queja</strong><span id="libro-tipo-queja">Malestar por la atención o el trato recibido.</span></span>
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset class="form-step libro-seccion">
+      <legend>Datos de quien presenta el caso</legend>
+      <div class="form-grid">
+        <div class="field field-wide">
+          <label for="libro-nombre">Nombres y apellidos *</label>
+          <input id="libro-nombre" name="nombre" required maxlength="160" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="libro-tipo-documento">Tipo de documento *</label>
+          <select id="libro-tipo-documento" name="tipoDocumento" required>
+            <option value="DNI">DNI</option>
+            <option value="CE">Carné de extranjería</option>
+            <option value="Pasaporte">Pasaporte</option>
+            <option value="Otro">Otro documento</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="libro-documento">Número de documento *</label>
+          <input id="libro-documento" name="documento" required maxlength="25" inputmode="numeric" pattern="[0-9]{8}" title="Ingresa los 8 dígitos del DNI.">
+        </div>
+        <div class="field field-wide">
+          <label for="libro-domicilio">Domicilio *</label>
+          <input id="libro-domicilio" name="domicilio" required maxlength="240" autocomplete="street-address">
+        </div>
+        <div class="field">
+          <label for="libro-telefono">Teléfono *</label>
+          <input id="libro-telefono" name="telefono" type="tel" required maxlength="30" autocomplete="tel">
+        </div>
+        <div class="field">
+          <label for="libro-correo">Correo para recibir la constancia *</label>
+          <input id="libro-correo" name="correo" type="email" required maxlength="254" autocomplete="email">
+        </div>
+        <div class="field field-wide">
+          <label for="libro-representacion">¿A nombre de quién presentas el caso? *</label>
+          <select id="libro-representacion" name="representacion" required>
+            <option value="propio">A nombre propio</option>
+            <option value="estudiante">En representación de un estudiante</option>
+            <option value="menor">Soy estudiante menor de edad</option>
+          </select>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset id="libro-estudiante" class="form-step libro-seccion" hidden disabled>
+      <legend>Datos del estudiante</legend>
+      <div class="form-grid">
+        <div class="field">
+          <label for="libro-estudiante-nombre">Nombres y apellidos *</label>
+          <input id="libro-estudiante-nombre" name="estudianteNombre" required maxlength="160">
+        </div>
+        <div class="field">
+          <label for="libro-estudiante-documento">Documento <span>(opcional)</span></label>
+          <input id="libro-estudiante-documento" name="estudianteDocumento" maxlength="25">
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset id="libro-apoderado" class="form-step libro-seccion" hidden disabled>
+      <legend>Datos de tu padre, madre o apoderado</legend>
+      <div class="field">
+        <label for="libro-apoderado-nombre">Nombres y apellidos *</label>
+        <input id="libro-apoderado-nombre" name="apoderadoNombre" required maxlength="160">
+      </div>
+    </fieldset>
+
+    <fieldset class="form-step libro-seccion">
+      <legend>Bien o servicio</legend>
+      <div class="form-grid">
+        <div class="field">
+          <label for="libro-bien">Tipo *</label>
+          <select id="libro-bien" name="bien" required>
+            <option value="servicio">Servicio</option>
+            <option value="producto">Producto</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="libro-monto">Monto reclamado en soles <span>(si aplica)</span></label>
+          <input id="libro-monto" name="monto" type="number" inputmode="decimal" min="0" max="99999999.99" step=".01">
+        </div>
+        <div class="field field-wide">
+          <label for="libro-bien-descripcion">Descripción del bien o servicio *</label>
+          <input id="libro-bien-descripcion" name="bienDescripcion" required maxlength="300">
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="form-step libro-seccion">
+      <legend>Detalle y pedido</legend>
+      <div class="form-grid">
+        <div class="field field-wide">
+          <label for="libro-detalle">¿Qué ocurrió? *</label>
+          <textarea id="libro-detalle" name="detalle" required maxlength="6000" rows="5"></textarea>
+        </div>
+        <div class="field field-wide">
+          <label for="libro-pedido">¿Qué solución solicitas? *</label>
+          <textarea id="libro-pedido" name="pedido" required maxlength="3000" rows="3"></textarea>
+        </div>
+      </div>
+    </fieldset>
+
+    <p class="libro-ayuda">Usaremos tus datos para registrar tu caso, enviarte la constancia y atender tu solicitud.</p>
+    <p id="libro-error" class="form-alert" role="alert" hidden></p>
+    <button type="submit" id="libro-enviar" class="form-button" disabled>Registrar</button>
+  </form>
+
+  <div id="libro-constancia" class="libro-constancia" hidden>
+    <div id="libro-constancia-datos"></div>
+    <h3>Observaciones y acciones del proveedor</h3>
+    <p>Pendiente de atención. El plazo de respuesta es de hasta 15 días hábiles.</p>
+    <p id="libro-constancia-correo" class="libro-aviso" role="status"></p>
+    <button type="button" id="libro-imprimir" class="form-button">Imprimir o guardar en PDF</button>
+  </div>
+</main>
+</body>
+</html>

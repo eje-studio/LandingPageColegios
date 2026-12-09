@@ -1453,6 +1453,18 @@ h2 em {
 .footer-bottom a .icon { transition: transform .25s var(--ease); }
 .footer-bottom a:hover { color: var(--gold); }
 .footer-bottom a:hover .icon { transform: translate(2px, -2px); }
+.footer-legal { display: flex; flex-wrap: wrap; gap: .2rem 1rem; }
+.footer-legal .footer-libro {
+  min-height: 3rem;
+  gap: .55rem;
+  padding: .55rem .85rem;
+  border: 1px solid currentColor;
+  border-radius: .5rem;
+  color: var(--gold-light);
+  font-weight: 800;
+  line-height: 1.25;
+}
+.footer-legal .footer-libro:hover { color: var(--gold); }
 
 /* ---------- WhatsApp flotante ---------- */
 .whatsapp-float {
@@ -1710,3 +1722,63 @@ dialog::backdrop {
 .legal p { margin-top: .75rem; font-size: var(--text-lead); line-height: 1.7; color: var(--ink); max-width: 68ch; }
 .legal .legal-lead { color: var(--muted); }
 .legal .legal-updated { margin-top: 2.5rem; font-size: .95rem; color: var(--muted); }
+
+/* ---------- Libro de Reclamaciones ---------- */
+.libro { max-width: 52rem; }
+.libro [hidden] { display: none; }
+.libro .libro-intro { max-width: 62ch; }
+.libro-proveedor, .libro-registro {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem 1.25rem; margin: 1.4rem 0; padding: 1rem 1.15rem;
+  border: 1px solid var(--rule); border-radius: 12px; background: var(--tint);
+}
+.libro-proveedor { grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1.4fr); }
+.libro dt { color: var(--muted); font-weight: 700; font-size: .94rem; }
+.libro dd { margin: .15rem 0 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.libro-proveedor dd, .libro-registro dd { font-weight: 700; }
+.libro-form, .libro-constancia {
+  padding: clamp(1rem, 3vw, 1.75rem); border: 1px solid var(--rule); border-radius: 16px; background: #fff;
+}
+.libro .libro-aviso {
+  max-width: none; margin-block: 1rem; padding: .75rem 1rem; border-radius: 10px;
+  background: var(--tint); color: var(--navy); font-size: 1rem; line-height: 1.5;
+}
+.libro .libro-ayuda { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.5; }
+.libro-form .libro-seccion { margin: 1.3rem 0 1.5rem; }
+.libro-seccion legend { margin-bottom: .75rem; padding: 0; font-size: 1.16rem; font-weight: 800; color: var(--navy); }
+.libro-tipo {
+  display: flex; align-items: flex-start; gap: .65rem; padding: .85rem;
+  border: 1px solid var(--rule); border-radius: 12px; cursor: pointer;
+}
+.libro-tipo input { flex: none; width: 1.2rem; height: 1.2rem; margin: .15rem 0 0; accent-color: var(--blue); }
+.libro-tipo strong, .libro-tipo span span { display: block; }
+.libro-tipo span span { margin-top: .15rem; color: var(--muted); font-size: .95rem; line-height: 1.45; }
+.libro-tipo:has(input:checked) { border-color: var(--blue); background: var(--tint); }
+.libro-tipo:focus-within { outline: 2px solid var(--blue); outline-offset: 2px; }
+.libro-form textarea { resize: vertical; }
+.libro-form .form-alert { color: #7f1414; font-size: 1rem; }
+.libro-form .form-button, .libro-constancia .form-button { width: fit-content; }
+.libro-form .form-button:disabled { cursor: default; transform: none; }
+.libro-encabezado { margin-block: 1.4rem; }
+.libro-encabezado h2 { margin-top: 0; }
+.libro-encabezado .libro-registro { margin-block: .6rem; }
+.libro-constancia h3 { margin-top: 1.3rem; color: var(--navy); }
+.libro-datos dl { margin: .5rem 0 1rem; }
+.libro-datos dl div { padding-block: .5rem; border-bottom: 1px solid var(--rule); }
+
+@media (max-width: 560px) {
+  .libro-proveedor { grid-template-columns: minmax(0, 1fr) auto; }
+  .libro-proveedor > :last-child { grid-column: 1 / -1; }
+  .libro-registro { grid-template-columns: 1fr; }
+  .libro-form .form-button, .libro-constancia .form-button { width: 100%; }
+}
+
+@media print {
+  .libro-page > :is(.site-header, .skip),
+  .libro-intro, #libro-disponibilidad, #libro-formulario, #libro-imprimir, #libro-constancia-correo,
+  .libro-encabezado:has(#libro-registro-nota:not([hidden])) { display: none; }
+  .libro-page, .libro-proveedor, .libro-registro { background: #fff; }
+  .libro { width: 100%; max-width: none; padding-block: 0; }
+  .libro-constancia { padding: 0; border: 0; }
+  .libro h2, .libro h3, .libro dt { break-after: avoid; }
+}
