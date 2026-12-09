@@ -69,6 +69,8 @@ if (!Object.hasOwn(HTMLDetailsElement.prototype, "name")) {
 
 /* ---------- Carrusel de portada ---------- */
 const hero = document.querySelector(".hero");
+const siteHeader = document.querySelector(".site-header");
+const heroTicker = document.querySelector(".ticker-shell");
 const heroSlidesWrap = hero.querySelector(".hero-slides");
 const heroSlides = Array.from(hero.querySelectorAll(".hero-slide"));
 const heroTabs = Array.from(hero.querySelectorAll(".hero-tab"));
@@ -147,6 +149,10 @@ function showHeroSlide(index, manual = false) {
   clearHeroTransitions(prevSlide, nextSlide);
 
   heroIndex = targetIndex;
+  nextSlide.hidden = false;
+  const focusedControl = heroControls.contains(document.activeElement) ? document.activeElement : null;
+  nextSlide.append(heroControls);
+  focusedControl?.focus({ preventScroll: true });
 
   syncHeroTabs();
   preloadHeroSlide(heroIndex);
@@ -157,19 +163,17 @@ function showHeroSlide(index, manual = false) {
 
   if (reducedMotion.matches) {
     prevSlide.hidden = true;
-    nextSlide.hidden = false;
     syncHeroPlayback();
     return;
   }
 
   prevSlide.hidden = false;
   prevSlide.classList.add("is-leaving");
-  nextSlide.hidden = false;
   nextSlide.classList.add("is-entering");
 
   const mobile = window.matchMedia("(max-width: 860px)").matches;
-  const fromClip = mobile ? "polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%)" : "polygon(115% 0%, 115% 0%, 100% 100%, 100% 100%)";
-  const toClip = mobile ? "polygon(0% 0%, 100% 0%, 100% 86%, 0% 100%)" : "polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%)";
+  const fromClip = mobile ? "polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%)" : "polygon(100% 0%, 100% 0%, 115% 100%, 115% 100%)";
+  const toClip = mobile ? "polygon(0% 0%, 100% 0%, 100% 100%, 0% 86%)" : "polygon(0% 0%, 100% 0%, 100% 100%, 15% 100%)";
 
   const photoEl = nextSlide.querySelector(".hero-photo");
   let settled = false;
@@ -200,7 +204,7 @@ function showHeroSlide(index, manual = false) {
     heroAnimations.push(lineAnim);
   });
 
-  nextSlide.querySelectorAll(".hero-eyebrow, .hero-lead, .hero-text, .hero-actions, .hero-meta").forEach((block, blockIdx) => {
+  nextSlide.querySelectorAll(".hero-lead, .hero-text, .hero-actions").forEach((block, blockIdx) => {
     const blockAnim = block.animate(
       [{ opacity: 0, transform: "translateY(1rem)" }, { opacity: 1, transform: "translateY(0)" }],
       { duration: 480, delay: 220 + blockIdx * 70, easing: "cubic-bezier(.2, .7, .2, 1)", fill: "backwards" }
@@ -261,7 +265,14 @@ new IntersectionObserver(([entry]) => {
 }, { threshold: 0.25 }).observe(hero);
 
 syncHeroTabs();
+heroSlides[heroIndex].append(heroControls);
 heroControls.hidden = false;
+const heroResizeObserver = new ResizeObserver(() => {
+  const surroundingHeight = siteHeader.getBoundingClientRect().height + heroTicker.getBoundingClientRect().height;
+  heroSlidesWrap.style.setProperty("--hero-surrounding-height", `${surroundingHeight}px`);
+  heroSlidesWrap.style.setProperty("--hero-dock-height", `${heroControls.getBoundingClientRect().height}px`);
+});
+[siteHeader, heroTicker, heroControls].forEach((element) => heroResizeObserver.observe(element));
 syncHeroPlayback();
 
 /* ---------- Propuesta Educativa Interactiva + Scrollytelling automático ---------- */
@@ -1033,7 +1044,6 @@ if (!reducedMotion.matches && "IntersectionObserver" in window) {
 }
 
 /* ---------- Encabezado: progreso de lectura ---------- */
-const siteHeader = document.querySelector(".site-header");
 let headerRaf = 0;
 function updateHeader() {
   headerRaf = 0;
@@ -1051,7 +1061,7 @@ updateHeader();
 /* ---------- Aparición suave (solo elementos bajo el viewport) ---------- */
 if (!reducedMotion.matches && "IntersectionObserver" in window) {
   const revealGroups = [
-    [".niveles-head"], [".numbers-head"], [".stat", 0.06], [".motto-triptych"], [".motto-panel", 0.09],
+    [".niveles-head"], [".numbers-head"], [".stat", 0.06],
     [".proposal-head"], [".proposal-stage"], [".pillars-accordion details", 0.05],
     [".workshops-head"], [".workshop-card", 0.05], [".workshops-footer"], [".gallery-head"],
     [".journey-head"], [".step-card", 0.08], [".voice-card", 0.06],
@@ -1073,32 +1083,6 @@ if (!reducedMotion.matches && "IntersectionObserver" in window) {
       if (stagger) element.style.setProperty("--d", `${(index * stagger).toFixed(2)}s`);
       revealObserver.observe(element);
     });
-  });
-}
-
-/* ---------- Tríptico del lema institucional ---------- */
-const mottoTriptych = document.querySelector(".motto-triptych");
-if (mottoTriptych) {
-  const mottoPanels = Array.from(mottoTriptych.querySelectorAll(".motto-panel"));
-  const mottoWords = Array.from(mottoTriptych.querySelectorAll("[data-pillar-word]"));
-
-  function activatePillar(pillar) {
-    if (!pillar) return;
-    mottoTriptych.dataset.activePillar = pillar;
-    mottoPanels.forEach((panel) => {
-      panel.classList.toggle("is-active", panel.dataset.pillar === pillar);
-    });
-    mottoWords.forEach((word) => {
-      word.classList.toggle("is-lit", word.dataset.pillarWord === pillar);
-    });
-  }
-
-  mottoPanels.forEach((panel) => {
-    panel.addEventListener("pointerenter", (event) => {
-      if (event.pointerType === "mouse") activatePillar(panel.dataset.pillar);
-    });
-    panel.addEventListener("focusin", () => activatePillar(panel.dataset.pillar));
-    panel.addEventListener("click", () => activatePillar(panel.dataset.pillar));
   });
 }
 
