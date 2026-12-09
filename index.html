@@ -288,17 +288,19 @@
 
   <!-- CIFRAS Y ORGULLO INSTITUCIONAL -->
   <section class="numbers" aria-labelledby="cifras-heading">
+    <div class="section-depth-layer section-depth-layer--numbers" data-parallax="0.16" aria-hidden="true"></div>
     <div class="container">
       <div class="numbers-head">
         <p class="section-eyebrow section-eyebrow--gold">Trayectoria comprobada</p>
-        <h2 id="cifras-heading"><em>Dios es Amor</em> <svg class="numbers-star" aria-hidden="true"><use href="#i-burst"></use></svg> en cifras</h2>
+        <h2 id="cifras-heading"><span class="kinetic-mask"><span class="kinetic-word"><em>Dios es Amor</em></span></span> <svg class="numbers-star" aria-hidden="true"><use href="#i-burst"></use></svg> <span class="kinetic-mask"><span class="kinetic-word">en cifras</span></span></h2>
         <p>Más de tres décadas formando niños y jóvenes en Ancón, y un 2026 de primeros puestos para nuestra banda y nuestra escolta.</p>
+        <span class="numbers-rule" aria-hidden="true"></span>
       </div>
       <div class="number-grid">
-        <div class="stat"><strong class="stat-value" data-count="33" data-prefix="" data-suffix="">33</strong><p>años formando niños <br>y jóvenes en Ancón</p></div>
-        <div class="stat"><strong class="stat-value" data-count="3" data-prefix="" data-suffix="">3</strong><p>niveles: Inicial, <br>Primaria y Secundaria</p></div>
-        <div class="stat"><strong class="stat-value">1.º</strong><p>puesto de la Banda DEA, <br>tricampeona 2026</p></div>
-        <div class="stat"><strong class="stat-value">1.º</strong><p>puesto de la Escolta DEA, <br>tricampeón distrital 2026</p></div>
+        <div class="stat" data-accent="gold"><strong class="stat-value" data-count="33" data-prefix="" data-suffix="">33</strong><p>años formando niños <br>y jóvenes en Ancón</p></div>
+        <div class="stat" data-accent="blue"><strong class="stat-value" data-count="3" data-prefix="" data-suffix="">3</strong><p>niveles: Inicial, <br>Primaria y Secundaria</p></div>
+        <div class="stat" data-accent="gold"><strong class="stat-value">1.º</strong><p>puesto de la Banda DEA, <br>tricampeona 2026</p></div>
+        <div class="stat" data-accent="green"><strong class="stat-value">1.º</strong><p>puesto de la Escolta DEA, <br>tricampeón distrital 2026</p></div>
       </div>
       <div class="motto-triptych" data-active-pillar="disciplina">
         <div class="motto-banner">
@@ -356,53 +358,68 @@
   <!-- PROPUESTA EDUCATIVA INTERACTIVA (CON FOTOS REALES DEL COLEGIO) -->
   <section id="propuesta" class="proposal" aria-labelledby="propuesta-heading">
     <div class="container">
-      <div class="proposal-head">
-        <div class="proposal-head-title">
-          <p class="section-eyebrow">Propuesta educativa</p>
-          <h2 id="propuesta-heading">Una educación para <em>la vida.</em></h2>
-        </div>
-        <p class="proposal-head-lead">Conectamos el aprendizaje en clase con experiencias reales: concursos de lógica, arte, deportes y expresión oral que fortalecen la confianza de cada estudiante.</p>
-      </div>
+      <div class="proposal-scrolly" id="proposal-scrolly">
+        <div class="proposal-sticky">
+          <div class="proposal-head">
+            <div class="proposal-head-title">
+              <p class="section-eyebrow">Propuesta educativa</p>
+              <h2 id="propuesta-heading">Una educación para <em>la vida.</em></h2>
+            </div>
+            <p class="proposal-head-lead">Conectamos el aprendizaje en clase con experiencias reales: concursos de lógica, arte, deportes y expresión oral que fortalecen la confianza de cada estudiante.</p>
+          </div>
 
-      <div class="proposal-grid">
-        <figure class="proposal-stage">
-          <img id="proposal-photo" src="assets/galeria/reto-cubo-rubik.webp" srcset="assets/galeria/reto-cubo-rubik-640.webp 640w, assets/galeria/reto-cubo-rubik.webp 1000w" sizes="(max-width: 980px) calc(100vw - 2.5rem), 40rem" alt="Dos estudiantes del Colegio Dios es Amor resolviendo cubos Rubik en el reto escolar" width="1000" height="667" loading="lazy" decoding="async">
-          <figcaption class="proposal-caption">
-            <span class="proposal-badge" id="proposal-badge">Reto lógico y ciencia</span>
-            <span id="proposal-caption-text">Estudiantes de secundaria participando en el reto escolar de Cubo Rubik y torneos de ajedrez.</span>
-          </figcaption>
-        </figure>
-
-        <div class="areas">
-          <h3>Lo que exploramos juntos</h3>
-          <div class="pillars-accordion always-open" id="pilares-accordion">
-            <details name="pilares" open data-photo="assets/galeria/reto-cubo-rubik.webp" data-alt="Dos estudiantes del Colegio Dios es Amor resolviendo cubos Rubik en el reto escolar" data-badge="Reto lógico y ciencia" data-caption="Estudiantes de secundaria participando en el reto escolar de Cubo Rubik y torneos de ajedrez.">
-              <summary aria-disabled="true"><span class="summary-num" aria-hidden="true">01</span><span>Pensamiento lógico y ciencia</span><svg class="icon summary-icon" aria-hidden="true"><use href="#i-plus"></use></svg></summary>
-              <div class="details-body">
-                <p>Fomentamos la curiosidad, el razonamiento matemático y la resolución de problemas a través de experimentos, torneos de ajedrez y retos de agilidad mental como el Cubo Rubik.</p>
+          <div class="proposal-grid">
+            <figure class="proposal-stage" data-accent="blue">
+              <div class="proposal-photo-frame">
+                <div class="proposal-step-pill" aria-hidden="true"><span class="proposal-step-num" id="proposal-step-num">01</span><span>/ 04</span></div>
+                <button class="proposal-zoom" id="proposal-zoom" type="button" aria-label="Ampliar foto del pilar actual"><svg class="icon" aria-hidden="true"><use href="#i-zoom"></use></svg></button>
+                <img class="proposal-photo-prev" id="proposal-photo-prev" src="assets/galeria/reto-cubo-rubik.webp" alt="" width="1000" height="667" aria-hidden="true" hidden>
+                <img id="proposal-photo" src="assets/galeria/reto-cubo-rubik.webp" srcset="assets/galeria/reto-cubo-rubik-640.webp 640w, assets/galeria/reto-cubo-rubik.webp 1000w" sizes="(max-width: 980px) calc(100vw - 2.5rem), 40rem" alt="Dos estudiantes del Colegio Dios es Amor resolviendo cubos Rubik en el reto escolar" width="1000" height="667" loading="lazy" decoding="async">
               </div>
-            </details>
+              <figcaption class="proposal-caption">
+                <span class="proposal-badge" id="proposal-badge">Reto lógico y ciencia</span>
+                <span id="proposal-caption-text">Estudiantes de secundaria participando en el reto escolar de Cubo Rubik y torneos de ajedrez.</span>
+              </figcaption>
+            </figure>
 
-            <details name="pilares" data-photo="assets/galeria/dia-del-folklore.webp" data-alt="Estudiantes del Colegio Dios es Amor con trajes típicos peruanos por el Día del Folklore" data-badge="Arte, música y cultura" data-caption="Celebración del Día del Folklore junto a docentes y estudiantes de todo el colegio.">
-              <summary><span class="summary-num" aria-hidden="true">02</span><span>Arte, música y expresión cultural</span><svg class="icon summary-icon" aria-hidden="true"><use href="#i-plus"></use></svg></summary>
-              <div class="details-body">
-                <p>La música de nuestra Banda Escolar tricampeona, la danza folklórica y los festivales de canto dan a cada estudiante un escenario para expresarse con orgullo y disciplina.</p>
+            <div class="areas">
+              <h3>Lo que exploramos juntos</h3>
+              <div class="proposal-segments" role="group" aria-label="Progreso de pilares educativos">
+                <button class="proposal-seg is-active" type="button" data-pillar-idx="0" aria-label="Pilar 1: Pensamiento lógico y ciencia" aria-current="true"><span></span></button>
+                <button class="proposal-seg" type="button" data-pillar-idx="1" aria-label="Pilar 2: Arte, música y expresión cultural" aria-current="false"><span></span></button>
+                <button class="proposal-seg" type="button" data-pillar-idx="2" aria-label="Pilar 3: Deporte y movimiento" aria-current="false"><span></span></button>
+                <button class="proposal-seg" type="button" data-pillar-idx="3" aria-label="Pilar 4: Lectura, oratoria y valores" aria-current="false"><span></span></button>
               </div>
-            </details>
+              <div class="pillars-accordion always-open" id="pilares-accordion" data-accent="blue">
+                <details name="pilares" open data-accent="blue" data-photo="assets/galeria/reto-cubo-rubik.webp" data-alt="Dos estudiantes del Colegio Dios es Amor resolviendo cubos Rubik en el reto escolar" data-badge="Reto lógico y ciencia" data-caption="Estudiantes de secundaria participando en el reto escolar de Cubo Rubik y torneos de ajedrez.">
+                  <summary aria-disabled="true"><span class="summary-num" aria-hidden="true">01</span><span>Pensamiento lógico y ciencia</span><svg class="icon summary-icon" aria-hidden="true"><use href="#i-plus"></use></svg></summary>
+                  <div class="details-body">
+                    <p>Fomentamos la curiosidad, el razonamiento matemático y la resolución de problemas a través de experimentos, torneos de ajedrez y retos de agilidad mental como el Cubo Rubik.</p>
+                  </div>
+                </details>
 
-            <details name="pilares" data-photo="assets/galeria/olimpiada-voley.webp" data-alt="Partido de vóley de primaria en la Semana de Olimpiada del Colegio Dios es Amor" data-badge="Deporte y compañerismo" data-caption="Estudiantes de primaria compitiendo en vóley durante la Semana de Olimpiada Diosamorsina.">
-              <summary><span class="summary-num" aria-hidden="true">03</span><span>Deporte y movimiento</span><svg class="icon summary-icon" aria-hidden="true"><use href="#i-plus"></use></svg></summary>
-              <div class="details-body">
-                <p>Nuestras olimpiadas escolares, torneos de vóley, fútbol y juegos recreativos fortalecen la salud, el trabajo en equipo y el respeto en cada competencia.</p>
-              </div>
-            </details>
+                <details name="pilares" data-accent="gold" data-photo="assets/galeria/dia-del-folklore.webp" data-alt="Estudiantes del Colegio Dios es Amor con trajes típicos peruanos por el Día del Folklore" data-badge="Arte, música y cultura" data-caption="Celebración del Día del Folklore junto a docentes y estudiantes de todo el colegio.">
+                  <summary><span class="summary-num" aria-hidden="true">02</span><span>Arte, música y expresión cultural</span><svg class="icon summary-icon" aria-hidden="true"><use href="#i-plus"></use></svg></summary>
+                  <div class="details-body">
+                    <p>La música de nuestra Banda Escolar tricampeona, la danza folklórica y los festivales de canto dan a cada estudiante un escenario para expresarse con orgullo y disciplina.</p>
+                  </div>
+                </details>
 
-            <details name="pilares" data-photo="assets/galeria/festival-declamacion.webp" data-alt="Estudiante del Colegio Dios es Amor declamando una poesía en el festival escolar" data-badge="Lectura y oratoria" data-caption="Participación en el Festival de Declamación de Poesías con estudiantes de los tres niveles.">
-              <summary><span class="summary-num" aria-hidden="true">04</span><span>Lectura, oratoria y valores</span><svg class="icon summary-icon" aria-hidden="true"><use href="#i-plus"></use></svg></summary>
-              <div class="details-body">
-                <p>Leer, declamar y dialogar ayuda a nuestros alumnos a comunicar sus ideas con seguridad, empatía y criterio propio, siempre guiados por principios cristianos y respeto mutuo.</p>
+                <details name="pilares" data-accent="green" data-photo="assets/galeria/olimpiada-voley.webp" data-alt="Partido de vóley de primaria en la Semana de Olimpiada del Colegio Dios es Amor" data-badge="Deporte y compañerismo" data-caption="Estudiantes de primaria compitiendo en vóley durante la Semana de Olimpiada Diosamorsina.">
+                  <summary><span class="summary-num" aria-hidden="true">03</span><span>Deporte y movimiento</span><svg class="icon summary-icon" aria-hidden="true"><use href="#i-plus"></use></svg></summary>
+                  <div class="details-body">
+                    <p>Nuestras olimpiadas escolares, torneos de vóley, fútbol y juegos recreativos fortalecen la salud, el trabajo en equipo y el respeto en cada competencia.</p>
+                  </div>
+                </details>
+
+                <details name="pilares" data-accent="gold" data-photo="assets/galeria/festival-declamacion.webp" data-alt="Estudiante del Colegio Dios es Amor declamando una poesía en el festival escolar" data-badge="Lectura y oratoria" data-caption="Participación en el Festival de Declamación de Poesías con estudiantes de los tres niveles.">
+                  <summary><span class="summary-num" aria-hidden="true">04</span><span>Lectura, oratoria y valores</span><svg class="icon summary-icon" aria-hidden="true"><use href="#i-plus"></use></svg></summary>
+                  <div class="details-body">
+                    <p>Leer, declamar y dialogar ayuda a nuestros alumnos a comunicar sus ideas con seguridad, empatía y criterio propio, siempre guiados por principios cristianos y respeto mutuo.</p>
+                  </div>
+                </details>
               </div>
-            </details>
+            </div>
           </div>
         </div>
       </div>
@@ -615,17 +632,20 @@
       </div>
 
       <ol class="steps-grid" role="list">
-        <li class="step-card">
+        <li class="step-card" data-accent="gold">
+          <figure class="step-media"><picture><source type="image/webp" srcset="assets/proceso/paso-registro-480.webp 480w, assets/proceso/paso-registro.webp 800w" sizes="(max-width: 980px) calc(100vw - 4rem), 24rem"><img src="assets/proceso/paso-registro.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></picture></figure>
           <span class="step-num" aria-hidden="true">01</span>
           <h3>Registra tus datos</h3>
           <p>Completa el formulario de admisión o escríbenos por WhatsApp indicando el nivel y grado de interés.</p>
         </li>
-        <li class="step-card">
+        <li class="step-card" data-accent="blue">
+          <figure class="step-media"><picture><source type="image/webp" srcset="assets/proceso/paso-visita-480.webp 480w, assets/proceso/paso-visita.webp 800w" sizes="(max-width: 980px) calc(100vw - 4rem), 24rem"><img src="assets/proceso/paso-visita.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></picture></figure>
           <span class="step-num" aria-hidden="true">02</span>
           <h3>Visita guiada y reunión</h3>
           <p>Te invitamos a conocer nuestras aulas y patio en Ancón, revisar la propuesta educativa, pensiones y calendario.</p>
         </li>
-        <li class="step-card">
+        <li class="step-card" data-accent="green">
+          <figure class="step-media"><picture><source type="image/webp" srcset="assets/proceso/paso-vacante-480.webp 480w, assets/proceso/paso-vacante.webp 800w" sizes="(max-width: 980px) calc(100vw - 4rem), 24rem"><img src="assets/proceso/paso-vacante.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></picture></figure>
           <span class="step-num" aria-hidden="true">03</span>
           <h3>Reserva tu vacante</h3>
           <p>Realizamos la entrevista de bienvenida, validamos documentos y aseguramos el cupo para el año escolar 2027.</p>
@@ -637,6 +657,7 @@
 
   <!-- FORMULARIO DE ADMISIÓN -->
   <section id="admision" class="admission" aria-labelledby="admision-heading">
+    <div class="section-depth-layer section-depth-layer--admission" data-parallax="0.14" aria-hidden="true"></div>
     <div class="container admission-grid">
       <div class="admission-copy">
         <p class="admission-kicker"><svg class="icon" aria-hidden="true"><use href="#i-burst"></use></svg>Vacantes limitadas · 2027</p>

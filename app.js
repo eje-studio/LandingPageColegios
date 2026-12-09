@@ -264,58 +264,214 @@ syncHeroTabs();
 heroControls.hidden = false;
 syncHeroPlayback();
 
-/* ---------- Propuesta Educativa Interactiva (Fotos reales) ---------- */
+/* ---------- Propuesta Educativa Interactiva + Scrollytelling automático ---------- */
+const proposalScrolly = document.querySelector("#proposal-scrolly");
 const proposalStage = document.querySelector(".proposal-stage");
 const proposalPhoto = document.querySelector("#proposal-photo");
+const proposalPhotoPrev = document.querySelector("#proposal-photo-prev");
 const proposalBadge = document.querySelector("#proposal-badge");
 const proposalCaption = document.querySelector("#proposal-caption-text");
+const proposalCaptionWrap = proposalStage?.querySelector(".proposal-caption");
+const proposalStepNum = document.querySelector("#proposal-step-num");
+const proposalZoom = document.querySelector("#proposal-zoom");
+const proposalSegments = Array.from(document.querySelectorAll(".proposal-seg"));
 const pillarsAccordion = document.querySelector("#pilares-accordion");
 
 if (pillarsAccordion && proposalPhoto && proposalStage) {
-  let swapTimer = 0;
+  const pillarDetails = Array.from(pillarsAccordion.querySelectorAll(":scope > details"));
+  let activePillarIdx = Math.max(0, pillarDetails.findIndex((d) => d.open));
+  let proposalAnims = [];
+  let manualScrollLockUntil = 0;
+  let proposalScrollRaf = 0;
+  let programmaticToggle = false;
+  const desktopScrollyMedia = window.matchMedia("(min-width: 981px)");
+
+  function syncProposalSegments(index, activeFill = 1) {
+    proposalSegments.forEach((seg, idx) => {
+      const isActive = idx === index;
+      const isSeen = idx < index;
+      seg.classList.toggle("is-active", isActive);
+      seg.classList.toggle("is-seen", isSeen);
+      seg.setAttribute("aria-current", String(isActive));
+      const fill = isSeen ? 1 : isActive ? activeFill : 0;
+      seg.style.setProperty("--seg-fill", fill.toFixed(4));
+    });
+  }
+
+  function updateProposalVisual(index, { animate = true } = {}) {
+    const details = pillarDetails[index];
+    if (!details) return;
+    const { photo, alt, badge, caption, accent } = details.dataset;
+    if (proposalStepNum) proposalStepNum.textContent = String(index + 1).padStart(2, "0");
+    if (accent) {
+      proposalStage.dataset.accent = accent;
+      pillarsAccordion.dataset.accent = accent;
+    }
+
+    if (!photo || proposalPhoto.getAttribute("src") === photo) return;
+
+    proposalAnims.forEach((anim) => anim.cancel());
+    proposalAnims = [];
+
+    if (proposalPhotoPrev && animate && !reducedMotion.matches) {
+      proposalPhotoPrev.srcset = proposalPhoto.srcset;
+      proposalPhotoPrev.src = proposalPhoto.currentSrc || proposalPhoto.src;
+      proposalPhotoPrev.hidden = false;
+    } else if (proposalPhotoPrev) {
+      proposalPhotoPrev.hidden = true;
+    }
+
+    proposalPhoto.srcset = `${photo.replace(/\.webp$/, "-640.webp")} 640w, ${photo} 1000w`;
+    proposalPhoto.src = photo;
+    proposalPhoto.alt = alt || "";
+    if (proposalBadge) proposalBadge.textContent = badge || "";
+    if (proposalCaption) proposalCaption.textContent = caption || "";
+
+    if (!animate || reducedMotion.matches) return;
+
+    const photoAnim = proposalPhoto.animate(
+      [
+        { clipPath: "inset(0 0 100% 0)", transform: "scale(1.06)" },
+        { clipPath: "inset(0 0 0% 0)", transform: "scale(1)" }
+      ],
+      { duration: 520, easing: "cubic-bezier(.2, .7, .2, 1)", fill: "backwards" }
+    );
+    photoAnim.onfinish = () => {
+      if (proposalPhotoPrev) proposalPhotoPrev.hidden = true;
+    };
+    proposalAnims.push(photoAnim);
+
+    if (proposalCaptionWrap) {
+      const capAnim = proposalCaptionWrap.animate(
+        [{ opacity: 0.4, transform: "translateY(8px)" }, { opacity: 1, transform: "translateY(0)" }],
+        { duration: 380, easing: "cubic-bezier(.2, .7, .2, 1)", fill: "backwards" }
+      );
+      proposalAnims.push(capAnim);
+    }
+  }
+
+  function scrollToPillarMilestone(targetIdx) {
+    manualScrollLockUntil = performance.now() + 850;
+    if (!proposalScrolly || !desktopScrollyMedia.matches || reducedMotion.matches) return;
+    const rect = proposalScrolly.getBoundingClientRect();
+    const scrollable = Math.max(0, rect.height - window.innerHeight);
+    if (scrollable > 60) {
+      const scrollyTop = window.scrollY + rect.top;
+      const targetY = scrollyTop + ((targetIdx + 0.35) / pillarDetails.length) * scrollable;
+      window.scrollTo({ top: targetY, behavior: "smooth" });
+    }
+  }
+
+  function activateProposalPillar(index, { animate = true, activeFill = 1 } = {}) {
+    const clamped = Math.max(0, Math.min(pillarDetails.length - 1, index));
+    activePillarIdx = clamped;
+
+    programmaticToggle = true;
+    pillarDetails.forEach((details, idx) => {
+      const shouldOpen = idx === clamped;
+      if (details.open !== shouldOpen) details.open = shouldOpen;
+      const summary = details.querySelector(":scope > summary");
+      if (summary) {
+        if (shouldOpen) summary.setAttribute("aria-disabled", "true");
+        else summary.removeAttribute("aria-disabled");
+      }
+    });
+    programmaticToggle = false;
+
+    updateProposalVisual(clamped, { animate });
+    syncProposalSegments(clamped, activeFill);
+  }
 
   // Modern Web Guidance (accordion always-open): evita dejar el visor sin pilar activo
   pillarsAccordion.addEventListener("click", (event) => {
-    if (event.target.closest("details[open] > summary")) {
+    const summary = event.target.closest("details > summary");
+    if (!summary) return;
+    const details = summary.parentElement;
+    if (details.open) {
       event.preventDefault();
+      return;
     }
+    const targetIdx = pillarDetails.indexOf(details);
+    if (targetIdx < 0) return;
+    scrollToPillarMilestone(targetIdx);
   });
 
   pillarsAccordion.addEventListener("toggle", (event) => {
+    if (programmaticToggle) return;
     const details = event.target;
     if (!(details instanceof HTMLDetailsElement)) return;
     const summary = details.querySelector(":scope > summary");
     if (summary) {
-      if (details.open) {
-        summary.setAttribute("aria-disabled", "true");
-      } else {
-        summary.removeAttribute("aria-disabled");
-      }
+      if (details.open) summary.setAttribute("aria-disabled", "true");
+      else summary.removeAttribute("aria-disabled");
     }
     if (!details.open) return;
-    const { photo, alt, badge, caption } = details.dataset;
-    if (!photo || proposalPhoto.getAttribute("src") === photo) return;
-
-    clearTimeout(swapTimer);
-    if (reducedMotion.matches) {
-      proposalPhoto.srcset = `${photo.replace(/\.webp$/, "-640.webp")} 640w, ${photo} 1000w`;
-      proposalPhoto.src = photo;
-      proposalPhoto.alt = alt || "";
-      if (proposalBadge) proposalBadge.textContent = badge || "";
-      if (proposalCaption) proposalCaption.textContent = caption || "";
-      return;
-    }
-
-    proposalStage.classList.add("is-switching");
-    swapTimer = window.setTimeout(() => {
-      proposalPhoto.srcset = `${photo.replace(/\.webp$/, "-640.webp")} 640w, ${photo} 1000w`;
-      proposalPhoto.src = photo;
-      proposalPhoto.alt = alt || "";
-      if (proposalBadge) proposalBadge.textContent = badge || "";
-      if (proposalCaption) proposalCaption.textContent = caption || "";
-      proposalStage.classList.remove("is-switching");
-    }, 150);
+    const idx = pillarDetails.indexOf(details);
+    if (idx < 0) return;
+    activePillarIdx = idx;
+    updateProposalVisual(idx, { animate: true });
+    syncProposalSegments(idx, 1);
   }, { capture: true });
+
+  proposalSegments.forEach((seg, idx) => {
+    seg.addEventListener("click", () => {
+      activateProposalPillar(idx, { animate: true, activeFill: 1 });
+      scrollToPillarMilestone(idx);
+    });
+  });
+
+  proposalZoom?.addEventListener("click", () => {
+    const items = pillarDetails.map((details) => ({
+      src: details.dataset.photo || "",
+      caption: `${details.dataset.badge || ""} · ${details.dataset.caption || ""}`,
+      alt: details.dataset.alt || ""
+    }));
+    openLightboxCollection(items, activePillarIdx);
+  });
+
+  // Scrollytelling automático en escritorio al bajar por "Una educación para la vida."
+  function updateProposalScroll() {
+    proposalScrollRaf = 0;
+    if (!proposalScrolly || !desktopScrollyMedia.matches || reducedMotion.matches) return;
+    const rect = proposalScrolly.getBoundingClientRect();
+    const scrollable = rect.height - window.innerHeight;
+    if (scrollable <= 40) return;
+
+    const rawProgress = Math.min(1, Math.max(0, -rect.top / scrollable));
+    if (performance.now() < manualScrollLockUntil) return;
+    if (rect.top > window.innerHeight * 0.35 || rect.bottom < window.innerHeight * 0.45) return;
+
+    const scaled = rawProgress * pillarDetails.length;
+    const targetIdx = Math.min(pillarDetails.length - 1, Math.floor(scaled));
+    const sliceFill = targetIdx === pillarDetails.length - 1 && rawProgress >= 0.99 ? 1 : Math.max(0.18, scaled - targetIdx);
+
+    if (targetIdx !== activePillarIdx) {
+      activateProposalPillar(targetIdx, { animate: true, activeFill: sliceFill });
+    } else {
+      syncProposalSegments(targetIdx, sliceFill);
+    }
+  }
+  function scheduleProposalScroll() {
+    if (!proposalScrollRaf) proposalScrollRaf = requestAnimationFrame(updateProposalScroll);
+  }
+  window.addEventListener("scroll", scheduleProposalScroll, { passive: true });
+  window.addEventListener("resize", scheduleProposalScroll, { passive: true });
+  syncProposalSegments(activePillarIdx, 0.35);
+
+  // Precargar las 4 fotos de pilares al acercarse la sección
+  if ("IntersectionObserver" in window) {
+    const proposalPreload = new IntersectionObserver((entries) => {
+      if (!entries[0]?.isIntersecting) return;
+      pillarDetails.forEach((details) => {
+        const src = details.dataset.photo;
+        if (!src) return;
+        const img = new Image();
+        img.src = src;
+      });
+      proposalPreload.disconnect();
+    }, { rootMargin: "320px" });
+    proposalPreload.observe(proposalStage);
+  }
 }
 
 /* ---------- Galería horizontal + Control de pausa + Lightbox nativo <dialog> ---------- */
@@ -855,7 +1011,11 @@ function countUp(element) {
     const progress = Math.min(1, (now - start) / duration);
     const eased = 1 - Math.pow(1 - progress, 3);
     formatStat(element, progress < 1 ? Math.round(target * eased) : target);
-    if (progress < 1) requestAnimationFrame(stepFrame);
+    if (progress < 1) {
+      requestAnimationFrame(stepFrame);
+    } else {
+      element.classList.add("is-counted");
+    }
   }
   requestAnimationFrame(stepFrame);
 }
@@ -894,8 +1054,8 @@ if (!reducedMotion.matches && "IntersectionObserver" in window) {
     [".niveles-head"], [".numbers-head"], [".stat", 0.06], [".motto-triptych"], [".motto-panel", 0.09],
     [".proposal-head"], [".proposal-stage"], [".pillars-accordion details", 0.05],
     [".workshops-head"], [".workshop-card", 0.05], [".workshops-footer"], [".gallery-head"],
-    [".journey-head"], [".step-card", 0.06], [".voice-card", 0.06],
-    [".admission-copy"], [".admission-card"]
+    [".journey-head"], [".step-card", 0.08], [".voice-card", 0.06],
+    [".admission-copy"], [".admission-points li", 0.07], [".admission-card"]
   ];
   const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
@@ -1018,12 +1178,59 @@ function resetCardTilt(element) {
   tiltVars.forEach((name) => element.style.removeProperty(name));
 }
 
+/* ---------- Capas de profundidad (parallax suave) y progreso horizontal de Proceso ---------- */
+const parallaxLayers = Array.from(document.querySelectorAll("[data-parallax]"));
+const stepsGrid = document.querySelector(".steps-grid");
+if (parallaxLayers.length || stepsGrid) {
+  let depthRaf = 0;
+  function updateDepthEffects() {
+    depthRaf = 0;
+    const vh = window.innerHeight;
+    if (reducedMotion.matches) {
+      parallaxLayers.forEach((layer) => layer.style.setProperty("--py", "0px"));
+      if (stepsGrid) stepsGrid.style.setProperty("--steps-progress", "1");
+      return;
+    }
+    parallaxLayers.forEach((layer) => {
+      const host = layer.parentElement;
+      if (!host) return;
+      const rect = host.getBoundingClientRect();
+      if (rect.bottom < -80 || rect.top > vh + 80) return;
+      const speed = Number(layer.dataset.parallax) || 0.14;
+      const centerOffset = (rect.top + rect.height / 2) - vh / 2;
+      const shift = Math.max(-64, Math.min(64, -centerOffset * speed));
+      layer.style.setProperty("--py", `${shift.toFixed(1)}px`);
+    });
+    if (stepsGrid) {
+      const rect = stepsGrid.getBoundingClientRect();
+      const progress = Math.min(1, Math.max(0, (vh * 0.85 - rect.top) / (vh * 0.55)));
+      stepsGrid.style.setProperty("--steps-progress", progress.toFixed(4));
+    }
+  }
+  function scheduleDepth() {
+    if (!depthRaf) depthRaf = requestAnimationFrame(updateDepthEffects);
+  }
+  window.addEventListener("scroll", scheduleDepth, { passive: true });
+  window.addEventListener("resize", scheduleDepth, { passive: true });
+  reducedMotion.addEventListener("change", updateDepthEffects);
+  updateDepthEffects();
+}
+
 document.querySelectorAll(".nivel-media, .workshop-card-btn").forEach((media) => {
   media.addEventListener("pointermove", (event) => {
     if (!finePointer.matches || reducedMotion.matches || media.closest(".is-pending")) return;
     applyCardTilt(media, event, 7);
   });
   media.addEventListener("pointerleave", () => resetCardTilt(media));
+});
+
+document.querySelectorAll(".stat, .step-card, .proposal-stage").forEach((card) => {
+  const range = card.classList.contains("proposal-stage") ? 4 : 5;
+  card.addEventListener("pointermove", (event) => {
+    if (!finePointer.matches || reducedMotion.matches) return;
+    applyCardTilt(card, event, range);
+  });
+  card.addEventListener("pointerleave", () => resetCardTilt(card));
 });
 
 if (gallery) {
