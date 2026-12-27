@@ -12,3 +12,11 @@ Datos que la propuesta no publica como hechos, o que se escribieron de forma pro
 | Dominio definitivo | Sin dominio | Para poner `og:image` y `og:url` absolutos (vista previa en WhatsApp) |
 | Preguntas frecuentes (Fase 2) | Pendiente | Pensiones, horarios, movilidad, uniformes y fechas de visita. Se escribirán sin montos ni horarios exactos hasta confirmarlos |
 | "Vacantes limitadas" | Publicado | Confirmar que es real |
+
+## Publicación de demostración
+
+La página está en https://eje-studio.github.io/LandingPageColegios/ como propuesta: muestra un aviso arriba y no aparece en Google. Cuando el colegio la apruebe:
+
+1. Quitar `<p class="demo-notice">` de las tres páginas y su estilo en `styles.css`.
+2. Quitar `<meta name="robots" content="noindex">` de `index.html` y «Propuesta de demostración.» de `og:description`.
+3. Cambiar `og:url` y `og:image` si hay un dominio propio.
