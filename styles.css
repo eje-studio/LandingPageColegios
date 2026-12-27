@@ -165,7 +165,7 @@ h2 em {
 .site-header.is-scrolled .brand-mark { width: clamp(2.05rem, 2.6vw, 2.6rem); }
 .brand-type { font: clamp(1.3rem, .9rem + 1.15vw, 2.1rem) / .95 var(--serif); letter-spacing: -.035em; }
 .brand-type > span {
-  display: block; font: 700 clamp(.65rem, .58rem + .2vw, .76rem) / 1 "DM Sans", sans-serif;
+  display: block; font: 700 clamp(.72rem, .66rem + .2vw, .78rem) / 1 "DM Sans", sans-serif;
   letter-spacing: .15em; text-transform: uppercase; margin-bottom: .24rem; color: var(--gold);
 }
 
@@ -729,7 +729,7 @@ h2 em {
   margin-bottom: .95rem;
 }
 .proposal-seg {
-  display: block; padding: .42rem 0; border: 0; background: transparent;
+  display: block; padding: 1rem 0; margin-block: -.58rem; border: 0; background: transparent;
 }
 .proposal-seg > span {
   display: block; height: 4px; border-radius: 4px; background: #d3dbee;
@@ -1558,6 +1558,9 @@ dialog::backdrop {
   .hero-lead, .hero-text { margin-top: .5rem; }
   .hero-actions { margin-top: .6rem; }
   .hero-cta { width: 100%; justify-content: center; }
+  /* Deja libre la esquina del botón flotante de WhatsApp. */
+  .hero-actions { padding-inline-end: 4.25rem; }
+  .hero-actions .hero-cta { padding-inline: .8rem; }
   .niveles-list { gap: 2.5rem; }
   .niveles-list::before, .niveles-list::after { left: 1.05rem; top: .5rem; bottom: .5rem; }
   .nivel, .nivel:nth-child(even) {
@@ -1598,13 +1601,58 @@ dialog::backdrop {
   .workshop-title { font-size: 1.2rem; color: var(--navy); }
   .workshop-desc { color: var(--muted); font-size: .9375rem; }
   .workshops-footer { flex-direction: column; align-items: stretch; }
-  .workshops-cta { width: 100%; justify-content: center; }
+  .workshops-cta { width: 100%; justify-content: center; padding-inline: 1rem; white-space: normal; text-align: center; }
+  .workshop-pill { min-width: 0; }
   .proposal-stage img { min-height: 12.5rem; }
   .admission-card { padding: 1.25rem 1.1rem; border-radius: 22px; }
   .admission-call, .admission-wa { width: 100%; justify-content: center; }
   .form-actions { grid-template-columns: 1fr; gap: .6rem; }
   .form-actions .form-back { margin-top: .9rem; }
   .form-actions .form-button { margin-top: 0; }
+}
+
+@media (max-width: 350px) {
+  .workshop-card-btn { grid-template-columns: 6rem minmax(0, 1fr); }
+  .workshop-top { gap: .35rem; }
+}
+
+/* Celular echado: el texto y la foto van lado a lado, como en computadora. */
+@media (max-width: 860px) and (orientation: landscape) and (max-height: 500px) {
+  .hero-slide { --photo: 50%; grid-template-rows: minmax(min-content, 1fr); }
+  .hero-photo { grid-area: auto; inset: 0 0 0 auto; width: var(--photo); clip-path: polygon(0% 0, 100% 0, 100% 100%, 15% 100%); }
+  .hero-slide::before { grid-area: auto; inset: 0 0 0 auto; width: var(--photo); clip-path: polygon(0% 0, 100% 0, 100% 100%, 15% 100%); transform: translateX(-.6rem); }
+  .hero-content { grid-row: 1; padding-block: .75rem; }
+  .hero-content > *, .hero-text { max-width: calc(100% - var(--photo) - var(--inset)); }
+  .hero-title { font-size: clamp(1.6rem, 5vw, 2.4rem); }
+  .hero-number { font-size: 3.4rem; }
+  .hero-title-stack { font-size: 1.45rem; }
+  .hero-badge { display: none; }
+  .hero-actions { padding-inline-end: 0; }
+  .hero-cta { width: auto; }
+  .header-inner { min-height: 3.5rem; }
+}
+@media (max-width: 860px) and (orientation: landscape) and (max-height: 500px) and (prefers-reduced-motion: no-preference) {
+  .hero-slide.is-entering::before { animation-name: hero-curtain-desktop; }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .extranet-dialog { width: min(94vw, 46rem); max-height: 96svh; }
+  .extranet-box { gap: .7rem; padding: .8rem 1.1rem .3rem; }
+  .extranet-head img { width: 1.75rem; height: auto; }
+  .extranet-kicker { font-size: .8rem; }
+  .extranet-head h2 { font-size: 1.35rem; margin-top: 0; }
+  .extranet-head .dialog-close { width: 2.75rem; height: 2.75rem; }
+  .extranet-card img { aspect-ratio: auto; height: clamp(3rem, 17svh, 6rem); }
+  .extranet-card-body { padding: .6rem .9rem .8rem; gap: .1rem; }
+  .extranet-card-text { margin-bottom: .5rem; }
+  .extranet-card-cta { min-height: 44px; padding-block: .4rem; }
+  .extranet-help { min-height: 2.75rem; }
+  .lightbox-frame { gap: .4rem; }
+  .lightbox-figure { padding: .6rem; gap: .4rem; }
+  .lightbox-figure img { max-height: 52svh; }
+}
+@media (max-width: 920px) and (orientation: landscape) and (max-height: 500px) {
+  .site-header nav.open { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-height: calc(100svh - 7rem); overflow-y: auto; }
 }
 
 /* ---------- Página de política de privacidad ---------- */
