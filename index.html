@@ -798,40 +798,40 @@
 <dialog class="extranet-dialog" id="extranet-dialog" closedby="any" aria-labelledby="extranet-title">
   <div class="extranet-box">
     <div class="extranet-head">
-      <div class="extranet-brand">
-        <img src="assets/escudo-dios-es-amor.svg" alt="" width="40" height="51">
-        <div>
-          <p class="extranet-kicker">Comunidad Dios es Amor</p>
-          <h2 id="extranet-title">Portal Extranet</h2>
-        </div>
+      <img src="assets/escudo-dios-es-amor.svg" alt="" width="40" height="51">
+      <div class="extranet-heading">
+        <p class="extranet-kicker">Extranet Dios es Amor</p>
+        <h2 id="extranet-title">¿Quién va a ingresar?</h2>
       </div>
       <form method="dialog">
-        <button class="dialog-close dialog-close--light" type="submit" aria-label="Cerrar ventana de Extranet">
+        <button class="dialog-close" type="submit" aria-label="Cerrar ventana de Extranet">
           <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
         </button>
       </form>
     </div>
-    <p class="extranet-lead">Elige tu perfil para entrar a la intranet del colegio.</p>
     <div class="extranet-profiles">
       <!-- Dirección de la intranet: cambiarla en estos dos enlaces cuando el colegio tenga su propio dominio. -->
       <a class="extranet-card" href="https://asistenciaescolar-production-4d240145.up.railway.app/" autofocus>
-        <strong>Familias y Estudiantes</strong>
-        <span>Consulta la asistencia, las boletas de notas y las atenciones de Enfermería.</span>
+        <img src="assets/extranet/familias.webp" alt="" width="720" height="450" loading="lazy" decoding="async">
+        <span class="extranet-card-body">
+          <strong>Familias</strong>
+          <span class="extranet-card-text">Asistencia, boletas y Enfermería.</span>
+          <span class="extranet-card-cta">Ingresar con DNI</span>
+        </span>
       </a>
       <a class="extranet-card" href="https://asistenciaescolar-production-4d240145.up.railway.app/personal">
-        <strong>Docentes y Personal</strong>
-        <span>Registra asistencia, notas, entrevistas e incidencias.</span>
+        <img src="assets/extranet/personal.webp" alt="" width="720" height="450" loading="lazy" decoding="async">
+        <span class="extranet-card-body">
+          <strong>Personal del colegio</strong>
+          <span class="extranet-card-text">Notas, asistencia y entrevistas.</span>
+          <span class="extranet-card-cta">Ingresar con contraseña</span>
+        </span>
       </a>
     </div>
-    <div class="extranet-actions">
-      <a class="form-back extranet-help" href="https://wa.me/51985791255?text=Hola%2C%20necesito%20ayuda%20con%20el%20acceso%20a%20la%20Extranet%20del%20Colegio%20Dios%20es%20Amor." target="_blank" rel="noopener noreferrer">
-        <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
-        Solicitar soporte de acceso
-      </a>
-      <form method="dialog">
-        <button class="form-back" type="submit">Volver a la página</button>
-      </form>
-    </div>
+    <a class="extranet-help" href="https://wa.me/51985791255?text=Hola%2C%20necesito%20ayuda%20con%20el%20acceso%20a%20la%20Extranet%20del%20Colegio%20Dios%20es%20Amor." target="_blank" rel="noopener noreferrer">
+      <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+      <span>¿Problemas para ingresar? <u>Escríbenos</u></span>
+    </a>
   </div>
 </dialog>
 </body>
