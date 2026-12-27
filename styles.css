@@ -1418,6 +1418,8 @@ dialog::backdrop {
   display: grid; gap: .2rem; padding: .95rem 1.1rem; border-radius: 14px;
   background: var(--tint-warm); border: 1px solid var(--rule);
 }
+.extranet-card { text-decoration: none; transition: border-color .2s, background .2s; }
+.extranet-card:hover { border-color: var(--blue); background: var(--tint); }
 .extranet-card strong { color: var(--navy); font-size: .96rem; }
 .extranet-card span { color: var(--muted); font-size: .95rem; }
 .extranet-actions { display: grid; gap: .65rem; }
