@@ -260,6 +260,7 @@ syncHeroPlayback();
 /* ---------- Propuesta educativa: foto y tema van siempre juntos ---------- */
 // Computadora: una foto grande y la lista; el tema cambia al bajar. Celular: tarjetas con su foto que se pasan de lado.
 const proposalScrolly = document.querySelector("#proposal-scrolly");
+const proposalSticky = document.querySelector(".proposal-sticky");
 const proposalStage = document.querySelector(".proposal-stage");
 const proposalPhoto = document.querySelector("#proposal-photo");
 const proposalPhotoPrev = document.querySelector("#proposal-photo-prev");
@@ -318,6 +319,15 @@ if (pillarsTrack && proposalPhoto && proposalStage) {
     });
   }
 
+  // Tramo en el que el título, la foto y la lista quedan quietos: ahí avanzan los cuatro temas.
+  function pinnedRange() {
+    const top = parseFloat(getComputedStyle(proposalSticky).top) || 0;
+    return {
+      start: window.scrollY + proposalScrolly.getBoundingClientRect().top - top,
+      length: proposalScrolly.offsetHeight - proposalSticky.offsetHeight
+    };
+  }
+
   function choosePillar(index) {
     const behavior = reducedMotion.matches ? "auto" : "smooth";
     if (!wideLayout.matches) {
@@ -327,10 +337,9 @@ if (pillarsTrack && proposalPhoto && proposalStage) {
     }
     scrollLockUntil = performance.now() + 850;
     showPillar(index);
-    const rect = proposalScrolly.getBoundingClientRect();
-    const scrollable = rect.height - window.innerHeight;
-    if (reducedMotion.matches || scrollable <= 60) return;
-    window.scrollTo({ top: window.scrollY + rect.top + ((index + 0.35) / pillars.length) * scrollable, behavior });
+    const { start, length } = pinnedRange();
+    if (length <= 60) return;
+    window.scrollTo({ top: start + ((index + 0.35) / pillars.length) * length, behavior });
   }
   pillars.forEach((pillar, idx) => pillar.querySelector(".pillar-toggle").addEventListener("click", () => choosePillar(idx)));
   proposalSegments.forEach((seg, idx) => seg.addEventListener("click", () => choosePillar(idx)));
@@ -350,10 +359,9 @@ if (pillarsTrack && proposalPhoto && proposalStage) {
       return;
     }
     if (reducedMotion.matches || performance.now() < scrollLockUntil) return;
-    const rect = proposalScrolly.getBoundingClientRect();
-    const scrollable = rect.height - window.innerHeight;
-    if (scrollable <= 40 || rect.top > window.innerHeight * 0.35 || rect.bottom < window.innerHeight * 0.45) return;
-    const scaled = Math.min(1, Math.max(0, -rect.top / scrollable)) * pillars.length;
+    const { start, length } = pinnedRange();
+    if (length <= 60) return;
+    const scaled = Math.min(1, Math.max(0, (window.scrollY - start) / length)) * pillars.length;
     const index = Math.min(pillars.length - 1, Math.floor(scaled));
     showPillar(index, Math.min(1, Math.max(0.18, scaled - index)));
   }
@@ -652,13 +660,20 @@ if (!reducedMotion.matches && "IntersectionObserver" in window) {
   const revealGroups = [
     [".niveles-head"], [".nivel", 0.08], [".numbers-head"], [".stat", 0.06],
     [".proposal-head"], [".proposal-stage"], [".workshops-head"], [".workshop", 0.05], [".gallery-head"],
-    [".journey-head"], [".steps"], [".admission-copy"]
+    [".journey-head"]
   ];
   const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
-      entry.target.classList.add("is-in");
-      revealObserver.unobserve(entry.target);
+      const element = entry.target;
+      element.classList.add("is-in");
+      revealObserver.unobserve(element);
+      // Al terminar se quitan las clases, para que el efecto del cursor use su propia transición.
+      element.addEventListener("transitionend", function done(event) {
+        if (event.target !== element || event.propertyName !== "opacity") return;
+        element.removeEventListener("transitionend", done);
+        element.classList.remove("reveal", "is-ready", "is-in");
+      });
     });
   }, { threshold: 0.08, rootMargin: "0px 0px -3% 0px" });
 
@@ -673,7 +688,21 @@ if (!reducedMotion.matches && "IntersectionObserver" in window) {
   });
 }
 
-/* ---------- Talleres: ampliar foto ---------- */
+/* ---------- Pasos de admisión y vacante: el efecto se repite cada vez que se ven ---------- */
+if (!reducedMotion.matches && "IntersectionObserver" in window) {
+  const replayObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) entry.target.classList.remove("is-in");
+      else if (entry.intersectionRatio >= 0.35) entry.target.classList.add("is-in");
+    });
+  }, { threshold: [0, 0.35] });
+  document.querySelectorAll(".steps, .admission").forEach((element) => {
+    element.classList.add("is-ready");
+    replayObserver.observe(element);
+  });
+}
+
+/* ---------- Talleres y niveles: ampliar foto ---------- */
 const workshopButtons = Array.from(document.querySelectorAll("[data-workshop-src]"));
 const workshopItems = workshopButtons.map((button) => ({
   src: button.dataset.workshopSrc,
@@ -681,7 +710,14 @@ const workshopItems = workshopButtons.map((button) => ({
 }));
 workshopButtons.forEach((button, index) => button.addEventListener("click", () => openLightboxCollection(workshopItems, index)));
 
-/* ---------- Inclinación 3D sutil en cifras, propuesta y galería (solo mouse) ---------- */
+const levelButtons = Array.from(document.querySelectorAll(".nivel-zoom"));
+const levelItems = levelButtons.map((button) => ({
+  src: button.dataset.photo,
+  alt: button.closest("figure").querySelector("img").alt
+}));
+levelButtons.forEach((button, index) => button.addEventListener("click", () => openLightboxCollection(levelItems, index)));
+
+/* ---------- Inclinación 3D sutil y luz bajo el cursor en fotos y cifras (solo mouse) ---------- */
 const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
 const tiltVars = ["--rx", "--ry", "--gx", "--gy"];
 
@@ -734,8 +770,8 @@ if (parallaxLayers.length) {
   updateDepthEffects();
 }
 
-document.querySelectorAll(".stat, .proposal-stage").forEach((card) => {
-  const range = card.classList.contains("proposal-stage") ? 4 : 5;
+document.querySelectorAll(".stat, .proposal-stage, .nivel, .workshop-btn").forEach((card) => {
+  const range = card.matches(".proposal-stage, .nivel") ? 4 : 6;
   card.addEventListener("pointermove", (event) => {
     if (!finePointer.matches || reducedMotion.matches) return;
     applyCardTilt(card, event, range);

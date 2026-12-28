@@ -137,7 +137,13 @@ Cada tema tiene un solo color en el número, el borde, la barra y el marco de la
 Mosaico de fotos con solo el nombre del taller. Las fotos ampliadas no llevan número ni descripción: el cintillo ya la trae.
 
 ### Admisión paso a paso
-Tres flechas encadenadas (dorado, azul, verde) que se pintan en orden; en celular apuntan hacia abajo.
+Tres flechas encadenadas (dorado, azul, verde) que se pintan en orden; en celular apuntan hacia abajo. El efecto se repite cada vez que la sección vuelve a verse.
+
+### Vacante
+Es la única sección dorada: un sol con rayos sale desde abajo, el título va en azul noche y «Regístrate aquí» dentro de un bloque. El botón de WhatsApp late.
+
+### Cursor sobre las fotos
+Niveles, talleres, propuesta y galería comparten el mismo efecto: borde de color, acercamiento, lupa y luz que sigue al cursor.
 
 ## Do's and Don'ts
 
