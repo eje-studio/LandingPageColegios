@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#0a1a4a">
+  <meta name="theme-color" content="#0b1c3c">
   <meta name="description" content="Conoce al Colegio Dios es Amor de Ancón: 33 años formando en Inicial, Primaria y Secundaria. Admisión 2027 abierta.">
   <title>Colegio Dios es Amor · Ancón · Admisión 2027</title>
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -77,16 +77,10 @@
   <symbol id="i-arr" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
   <symbol id="i-prev" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
   <symbol id="i-next" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
-  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" stroke-width="2.6"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
-  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
-  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
-  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v5M8 19h8"/></symbol>
-  <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4Z"/></symbol>
   <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5M11 8v6M8 11h6"/></symbol>
 </svg>
 
@@ -107,10 +101,11 @@
       <a href="#propuesta">Propuesta</a>
       <a href="#vida-escolar">Vida escolar</a>
       <a href="#proceso">Proceso</a>
-      <button class="nav-extranet" type="button" command="show-modal" commandfor="extranet-dialog" data-open-dialog="extranet-dialog">
-        <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>
+      <!-- Dirección de la intranet: cambiarla aquí cuando el colegio tenga su propio dominio. -->
+      <a class="nav-extranet" href="https://asistenciaescolar-production-4d240145.up.railway.app/">
+        <span class="nav-extranet-icon" aria-hidden="true"><svg class="icon"><use href="#i-lock"></use></svg></span>
         Extranet
-      </button>
+      </a>
       <a class="nav-cta" href="#admision">Admisión 2027 <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></a>
     </nav>
   </div>
@@ -124,11 +119,10 @@
       <div class="hero-slide hero-slide--matricula" id="portada-matricula" role="group" aria-label="1 de 4, Matrícula 2027" aria-roledescription="diapositiva">
         <div class="hero-photo" style="--focus:68% 36%">
           <picture><source type="image/webp" srcset="assets/portada/matricula-800.webp 800w, assets/portada/matricula-1000.webp 1000w, assets/portada/matricula-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 58vw"><img src="assets/portada/matricula.jpg" srcset="assets/portada/matricula-1000.jpg 1000w, assets/portada/matricula.jpg 1780w" sizes="(max-width: 860px) 100vw, 58vw" alt="Estudiantes del Colegio Dios es Amor con su uniforme de gala" width="1780" height="1130" fetchpriority="high" decoding="sync" draggable="false"></picture>
-          <span class="hero-badge" aria-hidden="true">Inicial · Primaria · Secundaria</span>
         </div>
         <div class="container hero-content">
           <h2 class="hero-title"><span class="hero-line"><span>Matrícula</span></span> <span class="hero-line"><span class="hero-title-accent">2027</span></span></h2>
-          <p class="hero-lead">Formamos con amor, disciplina y valores.</p>
+          <p class="hero-text">Formamos con amor, disciplina y valores.</p>
           <div class="hero-actions">
             <a class="hero-cta" href="#admision">Separa tu vacante<svg class="icon" aria-hidden="true"><use href="#i-arr"></use></svg></a>
           </div>
@@ -138,10 +132,9 @@
       <div class="hero-slide hero-slide--aniversario" id="portada-aniversario" role="group" aria-label="2 de 4, Aniversario 33 años" aria-roledescription="diapositiva" hidden>
         <div class="hero-photo" style="--focus:62% 38%">
           <picture><source type="image/webp" srcset="assets/portada/aniversario-800.webp 800w, assets/portada/aniversario-1000.webp 1000w, assets/portada/aniversario-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 58vw"><img src="assets/portada/aniversario.jpg" srcset="assets/portada/aniversario-1000.jpg 1000w, assets/portada/aniversario.jpg 1780w" sizes="(max-width: 860px) 100vw, 58vw" alt="Escolta del Colegio Dios es Amor desfilando en Ancón" width="1780" height="1060" loading="lazy" decoding="async" fetchpriority="low" draggable="false"></picture>
-          <span class="hero-badge" aria-hidden="true">Tradición educativa en Ancón</span>
         </div>
         <div class="container hero-content">
-          <h2 class="hero-title hero-title--anniversary"><span class="hero-line"><span class="hero-number" aria-hidden="true">33</span></span><span class="hero-title-stack"><span class="visually-hidden">33 años: </span><span class="hero-line"><span>¡Feliz</span></span> <span class="hero-line"><span class="hero-title-accent">aniversario!</span></span></span></h2>
+          <h2 class="hero-title"><span class="hero-line"><span>¡Feliz 33.º</span></span> <span class="hero-line"><span class="hero-title-accent">aniversario!</span></span></h2>
           <p class="hero-text">Formando generaciones en Ancón.</p>
           <div class="hero-actions">
             <a class="hero-cta" href="#vida-escolar">Conoce nuestra vida escolar<svg class="icon" aria-hidden="true"><use href="#i-arr"></use></svg></a>
@@ -154,21 +147,16 @@
             <button class="hero-tab" type="button" aria-controls="portada-banda" aria-current="false"><span class="hero-track" aria-hidden="true"><span></span></span>Banda escolar</button>
             <button class="hero-tab" type="button" aria-controls="portada-escolta" aria-current="false"><span class="hero-track" aria-hidden="true"><span></span></span>Escolta</button>
           </div>
-          <div class="hero-transport" role="group" aria-label="Reproducción de la portada">
-            <button class="hero-round" id="hero-play" type="button" aria-label="Pausar la portada"><svg class="icon" aria-hidden="true"><use href="#i-pause"></use></svg></button>
-            <button class="hero-round" id="hero-next" type="button" aria-label="Siguiente capítulo"><svg class="icon" aria-hidden="true"><use href="#i-arr"></use></svg></button>
-          </div>
         </div>
       </div>
 
       <div class="hero-slide hero-slide--banda" id="portada-banda" role="group" aria-label="3 de 4, Banda escolar tricampeona" aria-roledescription="diapositiva" hidden>
         <div class="hero-photo" style="--focus:50% 38%">
           <picture><source type="image/webp" srcset="assets/portada/banda-800.webp 800w, assets/portada/banda-1000.webp 1000w, assets/portada/banda-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 58vw"><img src="assets/portada/banda.jpg" srcset="assets/portada/banda-1000.jpg 1000w, assets/portada/banda.jpg 1800w" sizes="(max-width: 860px) 100vw, 58vw" alt="Integrantes de la Banda Escolar DEA con sus instrumentos y el banderín de primer puesto" width="1800" height="958" loading="lazy" decoding="async" fetchpriority="low" draggable="false"></picture>
-          <span class="hero-badge" aria-hidden="true">1.º Puesto · Concurso de Bandas 2026</span>
         </div>
         <div class="container hero-content">
           <h2 class="hero-title"><span class="hero-line"><span>Banda DEA</span></span> <span class="hero-line"><span class="hero-title-accent">¡Tricampeones!</span></span></h2>
-          <p class="hero-text">Primer puesto en el concurso de bandas de la IE 125 Ricardo Palma.</p>
+          <p class="hero-text">Primer puesto en el concurso de bandas 2026 de la IE 125 Ricardo Palma.</p>
           <div class="hero-actions">
             <a class="hero-cta" href="#vida-escolar">Ver más momentos<svg class="icon" aria-hidden="true"><use href="#i-arr"></use></svg></a>
           </div>
@@ -178,11 +166,10 @@
       <div class="hero-slide hero-slide--escolta" id="portada-escolta" role="group" aria-label="4 de 4, Escolta tricampeón distrital" aria-roledescription="diapositiva" hidden>
         <div class="hero-photo" style="--focus:58% 42%">
           <picture><source type="image/webp" srcset="assets/portada/escolta-800.webp 800w, assets/portada/escolta-1024.webp 1024w" sizes="(max-width: 860px) 100vw, 58vw"><img src="assets/portada/escolta.jpg" srcset="assets/portada/escolta-1000.jpg 1000w, assets/portada/escolta.jpg 1024w" sizes="(max-width: 860px) 100vw, 58vw" alt="Escolta del Colegio Privado Dios es Amor marchando con sus gallardetes en el Desfile Cívico Escolar por el 152.º aniversario de Ancón" width="1024" height="540" loading="lazy" decoding="async" fetchpriority="low" draggable="false"></picture>
-          <span class="hero-badge" aria-hidden="true">1.º Puesto · Desfile Cívico Ancón 2026</span>
         </div>
         <div class="container hero-content">
-          <h2 class="hero-title"><span class="hero-line"><span>Escolta DEA</span></span> <span class="hero-line"><span class="hero-title-accent">¡Tricampeón distrital!</span></span></h2>
-          <p class="hero-text">Primer puesto en el <strong>Desfile Cívico Escolar</strong> por el 152.º aniversario de Ancón.</p>
+          <h2 class="hero-title"><span class="hero-line"><span>Escolta DEA</span></span> <span class="hero-line"><span class="hero-title-accent">¡Tricampeona!</span></span></h2>
+          <p class="hero-text">Primer puesto distrital en el <strong>Desfile Cívico Escolar</strong> por el 152.º aniversario de Ancón.</p>
           <div class="hero-actions">
             <a class="hero-cta" href="#vida-escolar">Ver más momentos<svg class="icon" aria-hidden="true"><use href="#i-arr"></use></svg></a>
           </div>
@@ -227,51 +214,49 @@
       </div>
       <ol class="niveles-list" role="list">
         <li class="nivel nivel-inicial" id="nivel-inicial">
-          <figure class="nivel-media"><picture><source type="image/webp" srcset="assets/niveles/inicial-640.webp 640w, assets/niveles/inicial.webp 1000w" sizes="(max-width: 760px) calc(100vw - 5rem), 34rem"><img src="assets/niveles/inicial.jpg" alt="Niños de inicial celebrando en su aula con globos" width="1000" height="657" loading="lazy" decoding="async"></picture></figure>
-          <span class="nivel-dot" aria-hidden="true">1</span>
-          <div class="nivel-copy">
-            <h3><span class="nivel-icon" aria-hidden="true"><svg class="icon"><use href="#i-blocks"></use></svg></span>Inicial</h3>
+          <figure class="nivel-media"><picture><source type="image/webp" srcset="assets/niveles/inicial-640.webp 640w, assets/niveles/inicial.webp 1000w" sizes="(max-width: 560px) calc(100vw - 2.25rem), (max-width: 920px) 40vw, 26rem"><img src="assets/niveles/inicial.jpg" alt="Niños de inicial celebrando en su aula con globos" width="1000" height="657" loading="lazy" decoding="async"></picture></figure>
+          <div class="nivel-head">
+            <span class="nivel-icon" aria-hidden="true"><svg class="icon"><use href="#i-blocks"></use></svg></span>
+            <h3>Inicial</h3>
             <p class="nivel-range">3 a 5 años</p>
-            <p>Aprendemos jugando. A través del juego, la música y los cuentos, los más pequeños desarrollan su autonomía, su lenguaje y sus primeras habilidades sociales en un ambiente cálido y seguro.</p>
-            <ul class="nivel-tags" role="list">
-              <li>Psicomotricidad</li>
-              <li>Juego y música</li>
-              <li>Acompañamiento cercano</li>
-            </ul>
-            <a class="nivel-cta" href="#admision" data-prefill-level="Inicial">Consultar vacantes en Inicial <svg class="icon" aria-hidden="true"><use href="#i-arr"></use></svg></a>
           </div>
+          <p class="nivel-lead">Aprendemos jugando, en un ambiente cálido y seguro.</p>
+          <ul class="nivel-points" role="list">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Autonomía y lenguaje</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Juego, música y cuentos</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Psicomotricidad</li>
+          </ul>
+          <a class="nivel-cta" href="https://wa.me/51985791255?text=Hola%2C%20quisiera%20consultar%20las%20vacantes%20de%20Inicial%20para%20el%202027%20en%20el%20Colegio%20Dios%20es%20Amor." target="_blank" rel="noopener noreferrer">Consultar vacantes<span class="visually-hidden"> en Inicial (se abre WhatsApp en una pestaña nueva)</span><svg class="icon" aria-hidden="true"><use href="#i-arr"></use></svg></a>
         </li>
-
         <li class="nivel nivel-primaria" id="nivel-primaria">
-          <figure class="nivel-media"><picture><source type="image/webp" srcset="assets/niveles/primaria-640.webp 640w, assets/niveles/primaria.webp 1000w" sizes="(max-width: 760px) calc(100vw - 5rem), 34rem"><img src="assets/niveles/primaria.jpg" alt="Estudiantes de primaria con uniforme de gala y cordones de brigadier" width="1000" height="629" loading="lazy" decoding="async"></picture></figure>
-          <span class="nivel-dot" aria-hidden="true">2</span>
-          <div class="nivel-copy">
-            <h3><span class="nivel-icon" aria-hidden="true"><svg class="icon"><use href="#i-pencil"></use></svg></span>Primaria</h3>
+          <figure class="nivel-media"><picture><source type="image/webp" srcset="assets/niveles/primaria-640.webp 640w, assets/niveles/primaria.webp 1000w" sizes="(max-width: 560px) calc(100vw - 2.25rem), (max-width: 920px) 40vw, 26rem"><img src="assets/niveles/primaria.jpg" alt="Estudiantes de primaria con uniforme de gala y cordones de brigadier" width="1000" height="629" loading="lazy" decoding="async"></picture></figure>
+          <div class="nivel-head">
+            <span class="nivel-icon" aria-hidden="true"><svg class="icon"><use href="#i-pencil"></use></svg></span>
+            <h3>Primaria</h3>
             <p class="nivel-range">1.º a 6.º grado</p>
-            <p>Construimos bases sólidas en comunicación, matemática y ciencia, combinándolas con proyectos, deporte, arte y hábitos de estudio que despiertan la curiosidad.</p>
-            <ul class="nivel-tags" role="list">
-              <li>Bases académicas sólidas</li>
-              <li>Arte y deporte</li>
-              <li>Trabajo en equipo</li>
-            </ul>
-            <a class="nivel-cta" href="#admision" data-prefill-level="Primaria">Consultar vacantes en Primaria <svg class="icon" aria-hidden="true"><use href="#i-arr"></use></svg></a>
           </div>
+          <p class="nivel-lead">Construimos bases sólidas y hábitos de estudio.</p>
+          <ul class="nivel-points" role="list">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Comunicación, matemática y ciencia</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Proyectos, arte y deporte</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Trabajo en equipo</li>
+          </ul>
+          <a class="nivel-cta" href="https://wa.me/51985791255?text=Hola%2C%20quisiera%20consultar%20las%20vacantes%20de%20Primaria%20para%20el%202027%20en%20el%20Colegio%20Dios%20es%20Amor." target="_blank" rel="noopener noreferrer">Consultar vacantes<span class="visually-hidden"> en Primaria (se abre WhatsApp en una pestaña nueva)</span><svg class="icon" aria-hidden="true"><use href="#i-arr"></use></svg></a>
         </li>
-
         <li class="nivel nivel-secundaria" id="nivel-secundaria">
-          <figure class="nivel-media"><picture><source type="image/webp" srcset="assets/niveles/secundaria-640.webp 640w, assets/niveles/secundaria.webp 1000w" sizes="(max-width: 760px) calc(100vw - 5rem), 34rem"><img src="assets/niveles/secundaria.jpg" alt="Estudiantes de secundaria compitiendo en un torneo de ajedrez" width="1000" height="686" loading="lazy" decoding="async"></picture></figure>
-          <span class="nivel-dot" aria-hidden="true">3</span>
-          <div class="nivel-copy">
-            <h3><span class="nivel-icon" aria-hidden="true"><svg class="icon"><use href="#i-cap"></use></svg></span>Secundaria</h3>
+          <figure class="nivel-media"><picture><source type="image/webp" srcset="assets/niveles/secundaria-640.webp 640w, assets/niveles/secundaria.webp 1000w" sizes="(max-width: 560px) calc(100vw - 2.25rem), (max-width: 920px) 40vw, 26rem"><img src="assets/niveles/secundaria.jpg" alt="Estudiantes de secundaria compitiendo en un torneo de ajedrez" width="1000" height="686" loading="lazy" decoding="async"></picture></figure>
+          <div class="nivel-head">
+            <span class="nivel-icon" aria-hidden="true"><svg class="icon"><use href="#i-cap"></use></svg></span>
+            <h3>Secundaria</h3>
             <p class="nivel-range">1.º a 5.º grado</p>
-            <p>Preparamos a nuestros jóvenes para la vida universitaria y profesional con pensamiento crítico, retos académicos, formación en valores y orientación vocacional.</p>
-            <ul class="nivel-tags" role="list">
-              <li>Pensamiento crítico</li>
-              <li>Orientación vocacional</li>
-              <li>Liderazgo y valores</li>
-            </ul>
-            <a class="nivel-cta" href="#admision" data-prefill-level="Secundaria">Consultar vacantes en Secundaria <svg class="icon" aria-hidden="true"><use href="#i-arr"></use></svg></a>
           </div>
+          <p class="nivel-lead">Preparamos a los jóvenes para la vida universitaria y profesional.</p>
+          <ul class="nivel-points" role="list">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Pensamiento crítico</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Orientación vocacional</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Liderazgo y valores</li>
+          </ul>
+          <a class="nivel-cta" href="https://wa.me/51985791255?text=Hola%2C%20quisiera%20consultar%20las%20vacantes%20de%20Secundaria%20para%20el%202027%20en%20el%20Colegio%20Dios%20es%20Amor." target="_blank" rel="noopener noreferrer">Consultar vacantes<span class="visually-hidden"> en Secundaria (se abre WhatsApp en una pestaña nueva)</span><svg class="icon" aria-hidden="true"><use href="#i-arr"></use></svg></a>
         </li>
       </ol>
     </div>
@@ -283,15 +268,13 @@
     <div class="container">
       <div class="numbers-head">
         <p class="section-eyebrow section-eyebrow--gold">Trayectoria comprobada</p>
-        <h2 id="cifras-heading"><span class="kinetic-mask"><span class="kinetic-word"><em>Dios es Amor</em></span></span> <svg class="numbers-star" aria-hidden="true"><use href="#i-burst"></use></svg> <span class="kinetic-mask"><span class="kinetic-word">en cifras</span></span></h2>
-        <p>Más de tres décadas formando niños y jóvenes en Ancón, y un 2026 de primeros puestos para nuestra banda y nuestra escolta.</p>
-        <span class="numbers-rule" aria-hidden="true"></span>
+        <h2 id="cifras-heading">Dios es Amor en <em>cifras</em></h2>
       </div>
       <div class="number-grid">
         <div class="stat" data-accent="gold"><strong class="stat-value" data-count="33" data-prefix="" data-suffix="">33</strong><p>años formando niños <br>y jóvenes en Ancón</p></div>
         <div class="stat" data-accent="blue"><strong class="stat-value" data-count="3" data-prefix="" data-suffix="">3</strong><p>niveles: Inicial, <br>Primaria y Secundaria</p></div>
         <div class="stat" data-accent="gold"><strong class="stat-value">1.º</strong><p>puesto de la Banda DEA, <br>tricampeona 2026</p></div>
-        <div class="stat" data-accent="green"><strong class="stat-value">1.º</strong><p>puesto de la Escolta DEA, <br>tricampeón distrital 2026</p></div>
+        <div class="stat" data-accent="green"><strong class="stat-value">1.º</strong><p>puesto de la Escolta DEA, <br>tricampeona distrital 2026</p></div>
       </div>
     </div>
   </section>
@@ -299,66 +282,51 @@
   <!-- PROPUESTA EDUCATIVA INTERACTIVA (CON FOTOS REALES DEL COLEGIO) -->
   <section id="propuesta" class="proposal" aria-labelledby="propuesta-heading">
     <div class="container">
+      <div class="proposal-head">
+        <div class="proposal-head-title">
+          <p class="section-eyebrow">Propuesta educativa</p>
+          <h2 id="propuesta-heading">Una educación para <em>la vida.</em></h2>
+        </div>
+      </div>
+
       <div class="proposal-scrolly" id="proposal-scrolly">
         <div class="proposal-sticky">
-          <div class="proposal-head">
-            <div class="proposal-head-title">
-              <p class="section-eyebrow">Propuesta educativa</p>
-              <h2 id="propuesta-heading">Una educación para <em>la vida.</em></h2>
-            </div>
-            <p class="proposal-head-lead">Conectamos el aprendizaje en clase con experiencias reales: concursos de lógica, arte, deportes y expresión oral que fortalecen la confianza de cada estudiante.</p>
-          </div>
-
           <div class="proposal-grid">
             <figure class="proposal-stage" data-accent="blue">
-              <div class="proposal-photo-frame">
-                <div class="proposal-step-pill" aria-hidden="true"><span class="proposal-step-num" id="proposal-step-num">01</span><span>/ 04</span></div>
-                <button class="proposal-zoom" id="proposal-zoom" type="button" aria-label="Ampliar foto del pilar actual"><svg class="icon" aria-hidden="true"><use href="#i-zoom"></use></svg></button>
-                <img class="proposal-photo-prev" id="proposal-photo-prev" src="assets/galeria/reto-cubo-rubik.webp" alt="" width="1000" height="667" aria-hidden="true" hidden>
-                <img id="proposal-photo" src="assets/galeria/reto-cubo-rubik.webp" srcset="assets/galeria/reto-cubo-rubik-640.webp 640w, assets/galeria/reto-cubo-rubik.webp 1000w" sizes="(max-width: 980px) calc(100vw - 2.5rem), 40rem" alt="Dos estudiantes del Colegio Dios es Amor resolviendo cubos Rubik en el reto escolar" width="1000" height="667" loading="lazy" decoding="async">
-              </div>
-              <figcaption class="proposal-caption">
-                <span class="proposal-badge" id="proposal-badge">Reto lógico y ciencia</span>
-                <span id="proposal-caption-text">Estudiantes de secundaria participando en el reto escolar de Cubo Rubik y torneos de ajedrez.</span>
-              </figcaption>
+              <button class="proposal-zoom" id="proposal-zoom" type="button" aria-label="Ampliar foto"><svg class="icon" aria-hidden="true"><use href="#i-zoom"></use></svg></button>
+              <img class="proposal-photo-prev" id="proposal-photo-prev" src="assets/galeria/reto-cubo-rubik.webp" alt="" width="1000" height="667" aria-hidden="true" hidden>
+              <img id="proposal-photo" src="assets/galeria/reto-cubo-rubik.webp" alt="Dos estudiantes del Colegio Dios es Amor resolviendo cubos Rubik en el reto escolar" width="1000" height="667" loading="lazy" decoding="async">
             </figure>
 
             <div class="areas">
               <h3>Lo que exploramos juntos</h3>
-              <div class="proposal-segments" role="group" aria-label="Progreso de pilares educativos">
-                <button class="proposal-seg is-active" type="button" data-pillar-idx="0" aria-label="Pilar 1: Pensamiento lógico y ciencia" aria-current="true"><span></span></button>
-                <button class="proposal-seg" type="button" data-pillar-idx="1" aria-label="Pilar 2: Arte, música y expresión cultural" aria-current="false"><span></span></button>
-                <button class="proposal-seg" type="button" data-pillar-idx="2" aria-label="Pilar 3: Deporte y movimiento" aria-current="false"><span></span></button>
-                <button class="proposal-seg" type="button" data-pillar-idx="3" aria-label="Pilar 4: Lectura, oratoria y valores" aria-current="false"><span></span></button>
+              <div class="proposal-segments" role="group" aria-label="Elegir tema">
+                <button class="proposal-seg is-active" type="button" data-accent="blue" aria-label="Pensamiento lógico y ciencia" aria-current="true"><span></span></button>
+                <button class="proposal-seg" type="button" data-accent="gold" aria-label="Arte, música y expresión cultural" aria-current="false"><span></span></button>
+                <button class="proposal-seg" type="button" data-accent="green" aria-label="Deporte y movimiento" aria-current="false"><span></span></button>
+                <button class="proposal-seg" type="button" data-accent="gold" aria-label="Lectura, oratoria y valores" aria-current="false"><span></span></button>
               </div>
-              <div class="pillars-accordion always-open" id="pilares-accordion" data-accent="blue">
-                <details name="pilares" open data-accent="blue" data-photo="assets/galeria/reto-cubo-rubik.webp" data-alt="Dos estudiantes del Colegio Dios es Amor resolviendo cubos Rubik en el reto escolar" data-badge="Reto lógico y ciencia" data-caption="Estudiantes de secundaria participando en el reto escolar de Cubo Rubik y torneos de ajedrez.">
-                  <summary aria-disabled="true"><span class="summary-num" aria-hidden="true">01</span><span>Pensamiento lógico y ciencia</span><svg class="icon summary-icon" aria-hidden="true"><use href="#i-plus"></use></svg></summary>
-                  <div class="details-body">
-                    <p>Fomentamos la curiosidad, el razonamiento matemático y la resolución de problemas a través de experimentos, torneos de ajedrez y retos de agilidad mental como el Cubo Rubik.</p>
-                  </div>
-                </details>
-
-                <details name="pilares" data-accent="gold" data-photo="assets/galeria/dia-del-folklore.webp" data-alt="Estudiantes del Colegio Dios es Amor con trajes típicos peruanos por el Día del Folklore" data-badge="Arte, música y cultura" data-caption="Celebración del Día del Folklore junto a docentes y estudiantes de todo el colegio.">
-                  <summary><span class="summary-num" aria-hidden="true">02</span><span>Arte, música y expresión cultural</span><svg class="icon summary-icon" aria-hidden="true"><use href="#i-plus"></use></svg></summary>
-                  <div class="details-body">
-                    <p>La música de nuestra Banda Escolar tricampeona, la danza folklórica y los festivales de canto dan a cada estudiante un escenario para expresarse con orgullo y disciplina.</p>
-                  </div>
-                </details>
-
-                <details name="pilares" data-accent="green" data-photo="assets/galeria/olimpiada-voley.webp" data-alt="Partido de vóley de primaria en la Semana de Olimpiada del Colegio Dios es Amor" data-badge="Deporte y compañerismo" data-caption="Estudiantes de primaria compitiendo en vóley durante la Semana de Olimpiada Diosamorsina.">
-                  <summary><span class="summary-num" aria-hidden="true">03</span><span>Deporte y movimiento</span><svg class="icon summary-icon" aria-hidden="true"><use href="#i-plus"></use></svg></summary>
-                  <div class="details-body">
-                    <p>Nuestras olimpiadas escolares, torneos de vóley, fútbol y juegos recreativos fortalecen la salud, el trabajo en equipo y el respeto en cada competencia.</p>
-                  </div>
-                </details>
-
-                <details name="pilares" data-accent="gold" data-photo="assets/galeria/festival-declamacion.webp" data-alt="Estudiante del Colegio Dios es Amor declamando una poesía en el festival escolar" data-badge="Lectura y oratoria" data-caption="Participación en el Festival de Declamación de Poesías con estudiantes de los tres niveles.">
-                  <summary><span class="summary-num" aria-hidden="true">04</span><span>Lectura, oratoria y valores</span><svg class="icon summary-icon" aria-hidden="true"><use href="#i-plus"></use></svg></summary>
-                  <div class="details-body">
-                    <p>Leer, declamar y dialogar ayuda a nuestros alumnos a comunicar sus ideas con seguridad, empatía y criterio propio, siempre guiados por principios cristianos y respeto mutuo.</p>
-                  </div>
-                </details>
+              <div class="pillars" id="pilares">
+                <article class="pillar is-active" data-accent="blue">
+                  <img class="pillar-photo" src="assets/galeria/reto-cubo-rubik-640.webp" data-photo="assets/galeria/reto-cubo-rubik.webp" alt="Dos estudiantes del Colegio Dios es Amor resolviendo cubos Rubik en el reto escolar" width="640" height="427" loading="lazy" decoding="async">
+                  <h4><button class="pillar-toggle" type="button" aria-controls="pilar-1"><span class="pillar-num" aria-hidden="true">1</span><span>Pensamiento lógico y ciencia</span><svg class="icon pillar-icon" aria-hidden="true"><use href="#i-plus"></use></svg></button></h4>
+                  <div class="pillar-body" id="pilar-1"><p>Fomentamos la curiosidad, el razonamiento matemático y la resolución de problemas a través de experimentos, torneos de ajedrez y retos de agilidad mental como el Cubo Rubik.</p></div>
+                </article>
+                <article class="pillar" data-accent="gold">
+                  <img class="pillar-photo" src="assets/galeria/dia-del-folklore-640.webp" data-photo="assets/galeria/dia-del-folklore.webp" alt="Estudiantes del Colegio Dios es Amor con trajes típicos peruanos por el Día del Folklore" width="640" height="427" loading="lazy" decoding="async">
+                  <h4><button class="pillar-toggle" type="button" aria-controls="pilar-2"><span class="pillar-num" aria-hidden="true">2</span><span>Arte, música y expresión cultural</span><svg class="icon pillar-icon" aria-hidden="true"><use href="#i-plus"></use></svg></button></h4>
+                  <div class="pillar-body" id="pilar-2"><p>La música de nuestra Banda Escolar tricampeona, la danza folklórica y los festivales de canto dan a cada estudiante un escenario para expresarse con orgullo y disciplina.</p></div>
+                </article>
+                <article class="pillar" data-accent="green">
+                  <img class="pillar-photo" src="assets/galeria/olimpiada-voley-640.webp" data-photo="assets/galeria/olimpiada-voley.webp" alt="Partido de vóley de primaria en la Semana de Olimpiada del Colegio Dios es Amor" width="640" height="427" loading="lazy" decoding="async">
+                  <h4><button class="pillar-toggle" type="button" aria-controls="pilar-3"><span class="pillar-num" aria-hidden="true">3</span><span>Deporte y movimiento</span><svg class="icon pillar-icon" aria-hidden="true"><use href="#i-plus"></use></svg></button></h4>
+                  <div class="pillar-body" id="pilar-3"><p>Nuestras olimpiadas escolares, torneos de vóley, fútbol y juegos recreativos fortalecen la salud, el trabajo en equipo y el respeto en cada competencia.</p></div>
+                </article>
+                <article class="pillar" data-accent="gold">
+                  <img class="pillar-photo" src="assets/galeria/festival-declamacion-640.webp" data-photo="assets/galeria/festival-declamacion.webp" alt="Estudiante del Colegio Dios es Amor declamando una poesía en el festival escolar" width="640" height="427" loading="lazy" decoding="async">
+                  <h4><button class="pillar-toggle" type="button" aria-controls="pilar-4"><span class="pillar-num" aria-hidden="true">4</span><span>Lectura, oratoria y valores</span><svg class="icon pillar-icon" aria-hidden="true"><use href="#i-plus"></use></svg></button></h4>
+                  <div class="pillar-body" id="pilar-4"><p>Leer, declamar y dialogar ayuda a nuestros alumnos a comunicar sus ideas con seguridad, empatía y criterio propio, siempre guiados por principios cristianos y respeto mutuo.</p></div>
+                </article>
               </div>
             </div>
           </div>
@@ -367,358 +335,139 @@
 
       <div class="workshops" id="talleres" aria-labelledby="talleres-heading">
         <div class="workshops-head">
-          <div>
-            <p class="section-eyebrow">Tardes y fines de semana</p>
-            <h3 id="talleres-heading">Talleres que despiertan su <em>talento.</em></h3>
-            <p class="workshops-lead">Disciplinas deportivas, artísticas y cívicas para seguir aprendiendo y compitiendo fuera del horario regular de clases.</p>
-          </div>
-          <div class="workshops-filters" role="group" aria-label="Filtrar talleres por categoría">
-            <button class="workshop-filter" type="button" data-filter="all" aria-pressed="true">Todos <span>8</span></button>
-            <button class="workshop-filter" type="button" data-filter="deportes" aria-pressed="false">Deportes <span>4</span></button>
-            <button class="workshop-filter" type="button" data-filter="arte" aria-pressed="false">Arte, música y cívica <span>4</span></button>
-          </div>
+          <p class="section-eyebrow">Tardes y fines de semana</p>
+          <h3 id="talleres-heading">Talleres que despiertan su <em>talento.</em></h3>
         </div>
 
-        <div class="workshops-grid">
-          <article class="workshop-card" data-category="deportes" data-accent="blue">
-            <button class="workshop-card-btn" type="button" data-workshop-src="assets/galeria/olimpiada-voley.webp" data-workshop-caption="Vóley · Competencias escolares, coordinación y trabajo en equipo.">
-              <span class="workshop-media">
-                <picture><source type="image/webp" srcset="assets/galeria/olimpiada-voley-640.webp 640w, assets/galeria/olimpiada-voley.webp 1000w" sizes="(max-width: 560px) 140px, (max-width: 1120px) 46vw, 22vw"><img src="assets/galeria/olimpiada-voley.jpg" alt="Estudiantes de primaria compitiendo en vóley durante la Semana de Olimpiada" width="1000" height="750" loading="lazy" decoding="async"></picture>
-              </span>
-              <span class="workshop-top">
-                <span class="workshop-pill">Deporte</span>
-                <span class="workshop-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span>
-              </span>
-              <span class="workshop-info">
-                <span class="workshop-title">Vóley</span>
-                <span class="workshop-desc">Competencias escolares, coordinación y trabajo en equipo.</span>
-              </span>
+        <ul class="workshops-grid" role="list">
+          <li class="workshop workshop--banda" data-accent="gold">
+            <button class="workshop-btn" type="button" data-workshop-src="assets/galeria/banda-escolar.webp">
+              <picture><source type="image/webp" srcset="assets/galeria/banda-escolar-640.webp 640w, assets/galeria/banda-escolar.webp 1000w" sizes="(max-width: 760px) 92vw, 40rem"><img src="assets/galeria/banda-escolar.jpg" alt="Banda escolar DEA, primer puesto y tricampeona 2026" width="1000" height="667" loading="lazy" decoding="async"></picture>
+              <span class="workshop-name">Banda escolar<span class="visually-hidden">, ampliar foto</span></span>
             </button>
-          </article>
-
-          <article class="workshop-card" data-category="deportes" data-accent="blue">
-            <button class="workshop-card-btn" type="button" data-workshop-src="assets/galeria/dominadas-balon.webp" data-workshop-caption="Fútbol · Técnica con balón, juego limpio y espíritu deportivo.">
-              <span class="workshop-media">
-                <picture><source type="image/webp" srcset="assets/galeria/dominadas-balon-640.webp 640w, assets/galeria/dominadas-balon.webp 1000w" sizes="(max-width: 560px) 140px, (max-width: 1120px) 46vw, 22vw"><img src="assets/galeria/dominadas-balon.jpg" alt="Estudiantes participando en el concurso de dominadas de balón" width="1000" height="667" loading="lazy" decoding="async"></picture>
-              </span>
-              <span class="workshop-top">
-                <span class="workshop-pill">Deporte</span>
-                <span class="workshop-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span>
-              </span>
-              <span class="workshop-info">
-                <span class="workshop-title">Fútbol</span>
-                <span class="workshop-desc">Técnica con balón, juego limpio y espíritu deportivo.</span>
-              </span>
+          </li>
+          <li class="workshop" data-accent="blue">
+            <button class="workshop-btn" type="button" data-workshop-src="assets/galeria/olimpiada-voley.webp">
+              <picture><source type="image/webp" srcset="assets/galeria/olimpiada-voley-640.webp 640w, assets/galeria/olimpiada-voley.webp 1000w" sizes="(max-width: 760px) 46vw, 20rem"><img src="assets/galeria/olimpiada-voley.jpg" alt="Estudiantes de primaria compitiendo en vóley durante la Semana de Olimpiada" width="1000" height="750" loading="lazy" decoding="async"></picture>
+              <span class="workshop-name">Vóley<span class="visually-hidden">, ampliar foto</span></span>
             </button>
-          </article>
-
-          <article class="workshop-card" data-category="deportes" data-accent="green">
-            <button class="workshop-card-btn" type="button" data-workshop-src="assets/talleres/balonmano.webp" data-workshop-caption="Balonmano · Velocidad, estrategia colectiva y agilidad en cancha.">
-              <span class="workshop-media">
-                <picture><source type="image/webp" srcset="assets/talleres/balonmano-640.webp 640w, assets/talleres/balonmano.webp 1000w" sizes="(max-width: 560px) 140px, (max-width: 1120px) 46vw, 22vw"><img src="assets/talleres/balonmano.jpg" alt="Estudiantes practicando balonmano en la losa deportiva escolar" width="1000" height="562" loading="lazy" decoding="async"></picture>
-              </span>
-              <span class="workshop-top">
-                <span class="workshop-pill">Deporte</span>
-                <span class="workshop-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span>
-              </span>
-              <span class="workshop-info">
-                <span class="workshop-title">Balonmano</span>
-                <span class="workshop-desc">Velocidad, estrategia colectiva y agilidad en cancha.</span>
-              </span>
+          </li>
+          <li class="workshop" data-accent="blue">
+            <button class="workshop-btn" type="button" data-workshop-src="assets/galeria/dominadas-balon.webp">
+              <picture><source type="image/webp" srcset="assets/galeria/dominadas-balon-640.webp 640w, assets/galeria/dominadas-balon.webp 1000w" sizes="(max-width: 760px) 46vw, 20rem"><img src="assets/galeria/dominadas-balon.jpg" alt="Estudiantes participando en el concurso de dominadas de balón" width="1000" height="667" loading="lazy" decoding="async"></picture>
+              <span class="workshop-name">Fútbol<span class="visually-hidden">, ampliar foto</span></span>
             </button>
-          </article>
-
-          <article class="workshop-card" data-category="deportes" data-accent="green">
-            <button class="workshop-card-btn" type="button" data-workshop-src="assets/talleres/taekwondo.webp" data-workshop-caption="Taekwondo · Autocontrol, postura, respeto y confianza personal.">
-              <span class="workshop-media">
-                <picture><source type="image/webp" srcset="assets/talleres/taekwondo-640.webp 640w, assets/talleres/taekwondo.webp 1000w" sizes="(max-width: 560px) 140px, (max-width: 1120px) 46vw, 22vw"><img src="assets/talleres/taekwondo.jpg" alt="Estudiantes entrenando Taekwondo en el salón deportivo sobre tatami" width="1000" height="562" loading="lazy" decoding="async"></picture>
-              </span>
-              <span class="workshop-top">
-                <span class="workshop-pill">Disciplina marcial</span>
-                <span class="workshop-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span>
-              </span>
-              <span class="workshop-info">
-                <span class="workshop-title">Taekwondo</span>
-                <span class="workshop-desc">Autocontrol, postura, respeto y confianza personal.</span>
-              </span>
+          </li>
+          <li class="workshop" data-accent="green">
+            <button class="workshop-btn" type="button" data-workshop-src="assets/talleres/taekwondo.webp">
+              <picture><source type="image/webp" srcset="assets/talleres/taekwondo-640.webp 640w, assets/talleres/taekwondo.webp 1000w" sizes="(max-width: 760px) 46vw, 20rem"><img src="assets/talleres/taekwondo.jpg" alt="Estudiantes entrenando Taekwondo en el salón deportivo sobre tatami" width="1000" height="562" loading="lazy" decoding="async"></picture>
+              <span class="workshop-name">Taekwondo<span class="visually-hidden">, ampliar foto</span></span>
             </button>
-          </article>
-
-          <article class="workshop-card" data-category="arte" data-accent="gold">
-            <button class="workshop-card-btn" type="button" data-workshop-src="assets/galeria/dia-del-folklore.webp" data-workshop-caption="Danza · Danzas folklóricas, ritmo y expresión cultural en comunidad.">
-              <span class="workshop-media">
-                <picture><source type="image/webp" srcset="assets/galeria/dia-del-folklore-640.webp 640w, assets/galeria/dia-del-folklore.webp 1000w" sizes="(max-width: 560px) 140px, (max-width: 1120px) 46vw, 22vw"><img src="assets/galeria/dia-del-folklore.jpg" alt="Estudiantes con trajes típicos peruanos celebrando el Día del Folklore" width="1000" height="667" loading="lazy" decoding="async"></picture>
-              </span>
-              <span class="workshop-top">
-                <span class="workshop-pill">Arte y cultura</span>
-                <span class="workshop-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span>
-              </span>
-              <span class="workshop-info">
-                <span class="workshop-title">Danza</span>
-                <span class="workshop-desc">Danzas folklóricas, ritmo y expresión cultural en comunidad.</span>
-              </span>
+          </li>
+          <li class="workshop" data-accent="gold">
+            <button class="workshop-btn" type="button" data-workshop-src="assets/galeria/dia-del-folklore.webp">
+              <picture><source type="image/webp" srcset="assets/galeria/dia-del-folklore-640.webp 640w, assets/galeria/dia-del-folklore.webp 1000w" sizes="(max-width: 760px) 46vw, 20rem"><img src="assets/galeria/dia-del-folklore.jpg" alt="Estudiantes con trajes típicos peruanos celebrando el Día del Folklore" width="1000" height="667" loading="lazy" decoding="async"></picture>
+              <span class="workshop-name">Danza<span class="visually-hidden">, ampliar foto</span></span>
             </button>
-          </article>
-
-          <article class="workshop-card" data-category="arte" data-accent="gold">
-            <button class="workshop-card-btn" type="button" data-workshop-src="assets/galeria/banda-escolar.webp" data-workshop-caption="Banda escolar · Formación musical de gala y primer puesto interescolar.">
-              <span class="workshop-media">
-                <picture><source type="image/webp" srcset="assets/galeria/banda-escolar-640.webp 640w, assets/galeria/banda-escolar.webp 1000w" sizes="(max-width: 560px) 140px, (max-width: 1120px) 46vw, 22vw"><img src="assets/galeria/banda-escolar.jpg" alt="Banda escolar DEA, primer puesto y tricampeona 2026" width="1000" height="667" loading="lazy" decoding="async"></picture>
-              </span>
-              <span class="workshop-top">
-                <span class="workshop-pill">Tricampeona 2026</span>
-                <span class="workshop-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span>
-              </span>
-              <span class="workshop-info">
-                <span class="workshop-title">Banda escolar</span>
-                <span class="workshop-desc">Formación musical de gala y primer puesto interescolar.</span>
-              </span>
+          </li>
+          <li class="workshop workshop--escolta" data-accent="gold">
+            <button class="workshop-btn" type="button" data-workshop-src="assets/galeria/escolta-desfile-ancon.webp">
+              <picture><source type="image/webp" srcset="assets/galeria/escolta-desfile-ancon-640.webp 640w, assets/galeria/escolta-desfile-ancon.webp 1000w" sizes="(max-width: 760px) 92vw, 40rem"><img src="assets/galeria/escolta-desfile-ancon.jpg" alt="Escolta DEA tricampeona distrital en el desfile escolar de Ancón" width="1000" height="666" loading="lazy" decoding="async"></picture>
+              <span class="workshop-name">Escolta<span class="visually-hidden">, ampliar foto</span></span>
             </button>
-          </article>
-
-          <article class="workshop-card" data-category="arte" data-accent="gold">
-            <button class="workshop-card-btn" type="button" data-workshop-src="assets/galeria/escolta-desfile-ancon.webp" data-workshop-caption="Escolta · Marcha de honor, porte cívico y orgullo distrital en Ancón.">
-              <span class="workshop-media">
-                <picture><source type="image/webp" srcset="assets/galeria/escolta-desfile-ancon-640.webp 640w, assets/galeria/escolta-desfile-ancon.webp 1000w" sizes="(max-width: 560px) 140px, (max-width: 1120px) 46vw, 22vw"><img src="assets/galeria/escolta-desfile-ancon.jpg" alt="Escolta DEA tricampeona distrital en el desfile escolar de Ancón" width="1000" height="666" loading="lazy" decoding="async"></picture>
-              </span>
-              <span class="workshop-top">
-                <span class="workshop-pill">Tricampeón 2026</span>
-                <span class="workshop-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span>
-              </span>
-              <span class="workshop-info">
-                <span class="workshop-title">Escolta</span>
-                <span class="workshop-desc">Marcha de honor, porte cívico y orgullo distrital en Ancón.</span>
-              </span>
+          </li>
+          <li class="workshop" data-accent="green">
+            <button class="workshop-btn" type="button" data-workshop-src="assets/talleres/balonmano.webp">
+              <picture><source type="image/webp" srcset="assets/talleres/balonmano-640.webp 640w, assets/talleres/balonmano.webp 1000w" sizes="(max-width: 760px) 46vw, 20rem"><img src="assets/talleres/balonmano.jpg" alt="Estudiantes practicando balonmano en la losa deportiva escolar" width="1000" height="562" loading="lazy" decoding="async"></picture>
+              <span class="workshop-name">Balonmano<span class="visually-hidden">, ampliar foto</span></span>
             </button>
-          </article>
-
-          <article class="workshop-card" data-category="arte" data-accent="blue">
-            <button class="workshop-card-btn" type="button" data-workshop-src="assets/galeria/festival-canto.webp" data-workshop-caption="Música (instrumentos) y canto · Práctica con instrumentos musicales, canto y festivales escolares.">
-              <span class="workshop-media">
-                <picture><source type="image/webp" srcset="assets/galeria/festival-canto-640.webp 640w, assets/galeria/festival-canto.webp 1000w" sizes="(max-width: 560px) 140px, (max-width: 1120px) 46vw, 22vw"><img src="assets/galeria/festival-canto.jpg" alt="Estudiante participando en el festival escolar de canto" width="1000" height="667" loading="lazy" decoding="async"></picture>
-              </span>
-              <span class="workshop-top">
-                <span class="workshop-pill">Música y voz</span>
-                <span class="workshop-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span>
-              </span>
-              <span class="workshop-info">
-                <span class="workshop-title">Música (instrumentos) y canto</span>
-                <span class="workshop-desc">Práctica con instrumentos musicales, canto y festivales escolares.</span>
-              </span>
+          </li>
+          <li class="workshop" data-accent="blue">
+            <button class="workshop-btn" type="button" data-workshop-src="assets/galeria/festival-canto.webp">
+              <picture><source type="image/webp" srcset="assets/galeria/festival-canto-640.webp 640w, assets/galeria/festival-canto.webp 1000w" sizes="(max-width: 760px) 46vw, 20rem"><img src="assets/galeria/festival-canto.jpg" alt="Estudiante participando en el festival escolar de canto" width="1000" height="667" loading="lazy" decoding="async"></picture>
+              <span class="workshop-name">Música y canto<span class="visually-hidden">, ampliar foto</span></span>
             </button>
-          </article>
-        </div>
+          </li>
+        </ul>
 
-        <div class="workshops-footer">
-          <p class="workshops-schedule-info"><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg><span><strong>Por las tardes y fines de semana</strong> · Espacios formativos fuera del horario regular de clases.</span></p>
-          <a class="hero-cta workshops-cta" href="#admision">Consultar horarios y vacantes<svg class="icon" aria-hidden="true"><use href="#i-arr"></use></svg></a>
-        </div>
+        <a class="wa-button workshops-cta" href="https://wa.me/51985791255?text=Hola%2C%20me%20interesan%20los%20talleres%20extracurriculares%20del%20Colegio%20Dios%20es%20Amor.%20%C2%BFMe%20pueden%20dar%20los%20horarios%20y%20las%20vacantes%3F" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg>Consultar horarios y vacantes<span class="visually-hidden"> (se abre WhatsApp en una pestaña nueva)</span></a>
       </div>
     </div>
   </section>
 
-  <!-- GALERÍA DE VIDA ESCOLAR CON LIGHTBOX NATIVO Y CONTROL DE PAUSA -->
+  <!-- GALERÍA DE VIDA ESCOLAR CON FOTOS AMPLIABLES -->
   <section id="vida-escolar" class="gallery-section" aria-labelledby="galeria-heading">
     <div class="container gallery-head">
-      <div>
-        <p class="section-eyebrow">Comunidad viva</p>
-        <h2 id="galeria-heading">La vida <em>escolar</em></h2>
-        <p>Celebraciones, concursos y actividades reales durante el año. Haz clic en cualquier foto para verla en grande o arrastra las filas.</p>
-      </div>
-      <div class="gallery-controls">
-        <button class="gallery-toggle" id="gallery-toggle" type="button" aria-label="Pausar desplazamiento de la galería">
-          <svg class="icon" aria-hidden="true"><use href="#i-pause"></use></svg>
-          <span>Pausar galería</span>
-        </button>
-      </div>
+      <p class="section-eyebrow">Comunidad viva</p>
+      <h2 id="galeria-heading">La vida <em>escolar</em></h2>
     </div>
 
     <div class="gallery-rows" id="galeria" role="region" tabindex="0" aria-label="Galería de vida escolar, tres filas de fotos desplazables. Usa las flechas izquierda y derecha para moverte.">
       <div class="gallery-row"><div class="gallery-track">
-        <figure class="tile"><button class="tile-btn" type="button" data-lightbox-src="assets/galeria/dia-del-maestro.webp" data-lightbox-caption="Estudiantes celebrando el Día del Maestro"><picture><source type="image/webp" srcset="assets/galeria/dia-del-maestro-400.webp 400w, assets/galeria/dia-del-maestro-640.webp 640w" sizes="(max-width: 760px) 13rem, 22rem"><img src="assets/galeria/dia-del-maestro.jpg" alt="Estudiantes sostienen letras que forman Feliz Maestras por el Día del Maestro" width="1000" height="667" loading="lazy" decoding="async" draggable="false"></picture><span class="tile-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span></button></figure>
-        <figure class="tile"><button class="tile-btn" type="button" data-lightbox-src="assets/galeria/dia-del-nino.webp" data-lightbox-caption="Niños de inicial celebrando el Día del Niño"><picture><source type="image/webp" srcset="assets/galeria/dia-del-nino-400.webp 400w, assets/galeria/dia-del-nino-640.webp 640w" sizes="(max-width: 760px) 13rem, 22rem"><img src="assets/galeria/dia-del-nino.jpg" alt="Niños de inicial celebran el Día del Niño con globos y sorpresas" width="1000" height="667" loading="lazy" decoding="async" draggable="false"></picture><span class="tile-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span></button></figure>
-        <figure class="tile"><button class="tile-btn" type="button" data-lightbox-src="assets/galeria/torneo-ajedrez.webp" data-lightbox-caption="Torneo interescolar y interno de ajedrez"><picture><source type="image/webp" srcset="assets/galeria/torneo-ajedrez-400.webp 400w, assets/galeria/torneo-ajedrez-640.webp 640w" sizes="(max-width: 760px) 13rem, 22rem"><img src="assets/galeria/torneo-ajedrez.jpg" alt="Estudiantes de secundaria compiten en el torneo de ajedrez" width="1000" height="667" loading="lazy" decoding="async" draggable="false"></picture><span class="tile-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span></button></figure>
-        <figure class="tile"><button class="tile-btn" type="button" data-lightbox-src="assets/galeria/festival-declamacion.webp" data-lightbox-caption="Festival de declamación de poesías"><picture><source type="image/webp" srcset="assets/galeria/festival-declamacion-400.webp 400w, assets/galeria/festival-declamacion-640.webp 640w" sizes="(max-width: 760px) 13rem, 22rem"><img src="assets/galeria/festival-declamacion.jpg" alt="Estudiante declama un poema en el festival de declamación" width="1000" height="667" loading="lazy" decoding="async" draggable="false"></picture><span class="tile-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span></button></figure>
-        <figure class="tile"><button class="tile-btn" type="button" data-lightbox-src="assets/galeria/olimpiada-voley.webp" data-lightbox-caption="Semana de Olimpiada · Partido de vóley de primaria"><picture><source type="image/webp" srcset="assets/galeria/olimpiada-voley-400.webp 400w, assets/galeria/olimpiada-voley-640.webp 640w" sizes="(max-width: 760px) 13rem, 22rem"><img src="assets/galeria/olimpiada-voley.jpg" alt="Partido de vóley de primaria en la semana de olimpiada" width="1000" height="750" loading="lazy" decoding="async" draggable="false"></picture><span class="tile-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span></button></figure>
-        <figure class="tile"><button class="tile-btn" type="button" data-lightbox-src="assets/galeria/salud-mental.webp" data-lightbox-caption="Actividades por el Día Mundial de la Salud Mental"><picture><source type="image/webp" srcset="assets/galeria/salud-mental-400.webp 400w, assets/galeria/salud-mental-640.webp 640w" sizes="(max-width: 760px) 13rem, 22rem"><img src="assets/galeria/salud-mental.jpg" alt="Niños de inicial juegan en un circuito por el Día Mundial de la Salud Mental" width="1000" height="667" loading="lazy" decoding="async" draggable="false"></picture><span class="tile-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span></button></figure>
+        <figure class="tile"><button class="tile-btn" type="button" data-lightbox-src="assets/galeria/dia-del-maestro.webp"><picture><source type="image/webp" srcset="assets/galeria/dia-del-maestro-400.webp 400w, assets/galeria/dia-del-maestro-640.webp 640w" sizes="(max-width: 760px) 13rem, 22rem"><img src="assets/galeria/dia-del-maestro.jpg" alt="Estudiantes sostienen letras que forman Feliz Maestras por el Día del Maestro" width="1000" height="667" loading="lazy" decoding="async" draggable="false"></picture><span class="tile-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span></button></figure>
+        <figure class="tile"><button class="tile-btn" type="button" data-lightbox-src="assets/galeria/dia-del-nino.webp"><picture><source type="image/webp" srcset="assets/galeria/dia-del-nino-400.webp 400w, assets/galeria/dia-del-nino-640.webp 640w" sizes="(max-width: 760px) 13rem, 22rem"><img src="assets/galeria/dia-del-nino.jpg" alt="Niños de inicial celebran el Día del Niño con globos y sorpresas" width="1000" height="667" loading="lazy" decoding="async" draggable="false"></picture><span class="tile-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span></button></figure>
+        <figure class="tile"><button class="tile-btn" type="button" data-lightbox-src="assets/galeria/torneo-ajedrez.webp"><picture><source type="image/webp" srcset="assets/galeria/torneo-ajedrez-400.webp 400w, assets/galeria/torneo-ajedrez-640.webp 640w" sizes="(max-width: 760px) 13rem, 22rem"><img src="assets/galeria/torneo-ajedrez.jpg" alt="Estudiantes de secundaria compiten en el torneo de ajedrez" width="1000" height="667" loading="lazy" decoding="async" draggable="false"></picture><span class="tile-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span></button></figure>
+        <figure class="tile"><button class="tile-btn" type="button" data-lightbox-src="assets/galeria/festival-declamacion.webp"><picture><source type="image/webp" srcset="assets/galeria/festival-declamacion-400.webp 400w, assets/galeria/festival-declamacion-640.webp 640w" sizes="(max-width: 760px) 13rem, 22rem"><img src="assets/galeria/festival-declamacion.jpg" alt="Estudiante declama un poema en el festival de declamación" width="1000" height="667" loading="lazy" decoding="async" draggable="false"></picture><span class="tile-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span></button></figure>
+        <figure class="tile"><button class="tile-btn" type="button" data-lightbox-src="assets/galeria/olimpiada-voley.webp"><picture><source type="image/webp" srcset="assets/galeria/olimpiada-voley-400.webp 400w, assets/galeria/olimpiada-voley-640.webp 640w" sizes="(max-width: 760px) 13rem, 22rem"><img src="assets/galeria/olimpiada-voley.jpg" alt="Partido de vóley de primaria en la semana de olimpiada" width="1000" height="750" loading="lazy" decoding="async" draggable="false"></picture><span class="tile-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span></button></figure>
+        <figure class="tile"><button class="tile-btn" type="button" data-lightbox-src="assets/galeria/salud-mental.webp"><picture><source type="image/webp" srcset="assets/galeria/salud-mental-400.webp 400w, assets/galeria/salud-mental-640.webp 640w" sizes="(max-width: 760px) 13rem, 22rem"><img src="assets/galeria/salud-mental.jpg" alt="Niños de inicial juegan en un circuito por el Día Mundial de la Salud Mental" width="1000" height="667" loading="lazy" decoding="async" draggable="false"></picture><span class="tile-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span></button></figure>
       </div></div>
 
       <div class="gallery-row"><div class="gallery-track">
-        <figure class="tile"><button class="tile-btn" type="button" data-lightbox-src="assets/galeria/juramentacion-brigadas.webp" data-lightbox-caption="Juramentación de brigadas escolares 2026"><picture><source type="image/webp" srcset="assets/galeria/juramentacion-brigadas-400.webp 400w, assets/galeria/juramentacion-brigadas-640.webp 640w" sizes="(max-width: 760px) 13rem, 22rem"><img src="assets/galeria/juramentacion-brigadas.jpg" alt="Brigadieres de inicial y primaria en la juramentación de brigadas 2026" width="1000" height="683" loading="lazy" decoding="async" draggable="false"></picture><span class="tile-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span></button></figure>
-        <figure class="tile"><button class="tile-btn" type="button" data-lightbox-src="assets/galeria/dominadas-balon.webp" data-lightbox-caption="Concurso de dominadas de balón"><picture><source type="image/webp" srcset="assets/galeria/dominadas-balon-400.webp 400w, assets/galeria/dominadas-balon-640.webp 640w" sizes="(max-width: 760px) 13rem, 22rem"><img src="assets/galeria/dominadas-balon.jpg" alt="Estudiantes con sus profesoras en el concurso de dominadas de balón" width="1000" height="667" loading="lazy" decoding="async" draggable="false"></picture><span class="tile-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span></button></figure>
-        <figure class="tile"><button class="tile-btn" type="button" data-lightbox-src="assets/galeria/festival-canto.webp" data-lightbox-caption="Festival escolar de canto en Inicial"><picture><source type="image/webp" srcset="assets/galeria/festival-canto-400.webp 400w, assets/galeria/festival-canto-640.webp 640w" sizes="(max-width: 760px) 13rem, 22rem"><img src="assets/galeria/festival-canto.jpg" alt="Niña de inicial canta en el festival de canto" width="1000" height="667" loading="lazy" decoding="async" draggable="false"></picture><span class="tile-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span></button></figure>
-        <figure class="tile"><button class="tile-btn" type="button" data-lightbox-src="assets/galeria/baile-inicial.webp" data-lightbox-caption="Concurso escolar de baile · Nivel Inicial"><picture><source type="image/webp" srcset="assets/galeria/baile-inicial-400.webp 400w, assets/galeria/baile-inicial-640.webp 640w" sizes="(max-width: 760px) 13rem, 22rem"><img src="assets/galeria/baile-inicial.jpg" alt="Niño de inicial en el concurso de baile" width="1000" height="667" loading="lazy" decoding="async" draggable="false"></picture><span class="tile-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span></button></figure>
-        <figure class="tile"><button class="tile-btn" type="button" data-lightbox-src="assets/galeria/olimpiada-inauguracion.webp" data-lightbox-caption="Desfile de inauguración de la Olimpiada Diosamorsina 2026"><picture><source type="image/webp" srcset="assets/galeria/olimpiada-inauguracion-400.webp 400w, assets/galeria/olimpiada-inauguracion-640.webp 640w" sizes="(max-width: 760px) 13rem, 22rem"><img src="assets/galeria/olimpiada-inauguracion.jpg" alt="Desfile de inauguración de la Olimpiada Diosamorsina 2026" width="1000" height="667" loading="lazy" decoding="async" draggable="false"></picture><span class="tile-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span></button></figure>
-        <figure class="tile"><button class="tile-btn" type="button" data-lightbox-src="assets/galeria/no-violencia-mujer.webp" data-lightbox-caption="Jornada de reflexión y respeto en comunidad"><picture><source type="image/webp" srcset="assets/galeria/no-violencia-mujer-400.webp 400w, assets/galeria/no-violencia-mujer-640.webp 640w" sizes="(max-width: 760px) 13rem, 22rem"><img src="assets/galeria/no-violencia-mujer.jpg" alt="Estudiantes dirigen una dinámica contra la violencia hacia la mujer" width="1000" height="667" loading="lazy" decoding="async" draggable="false"></picture><span class="tile-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span></button></figure>
+        <figure class="tile"><button class="tile-btn" type="button" data-lightbox-src="assets/galeria/juramentacion-brigadas.webp"><picture><source type="image/webp" srcset="assets/galeria/juramentacion-brigadas-400.webp 400w, assets/galeria/juramentacion-brigadas-640.webp 640w" sizes="(max-width: 760px) 13rem, 22rem"><img src="assets/galeria/juramentacion-brigadas.jpg" alt="Brigadieres de inicial y primaria en la juramentación de brigadas 2026" width="1000" height="683" loading="lazy" decoding="async" draggable="false"></picture><span class="tile-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span></button></figure>
+        <figure class="tile"><button class="tile-btn" type="button" data-lightbox-src="assets/galeria/dominadas-balon.webp"><picture><source type="image/webp" srcset="assets/galeria/dominadas-balon-400.webp 400w, assets/galeria/dominadas-balon-640.webp 640w" sizes="(max-width: 760px) 13rem, 22rem"><img src="assets/galeria/dominadas-balon.jpg" alt="Estudiantes con sus profesoras en el concurso de dominadas de balón" width="1000" height="667" loading="lazy" decoding="async" draggable="false"></picture><span class="tile-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span></button></figure>
+        <figure class="tile"><button class="tile-btn" type="button" data-lightbox-src="assets/galeria/festival-canto.webp"><picture><source type="image/webp" srcset="assets/galeria/festival-canto-400.webp 400w, assets/galeria/festival-canto-640.webp 640w" sizes="(max-width: 760px) 13rem, 22rem"><img src="assets/galeria/festival-canto.jpg" alt="Niña de inicial canta en el festival de canto" width="1000" height="667" loading="lazy" decoding="async" draggable="false"></picture><span class="tile-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span></button></figure>
+        <figure class="tile"><button class="tile-btn" type="button" data-lightbox-src="assets/galeria/baile-inicial.webp"><picture><source type="image/webp" srcset="assets/galeria/baile-inicial-400.webp 400w, assets/galeria/baile-inicial-640.webp 640w" sizes="(max-width: 760px) 13rem, 22rem"><img src="assets/galeria/baile-inicial.jpg" alt="Niño de inicial en el concurso de baile" width="1000" height="667" loading="lazy" decoding="async" draggable="false"></picture><span class="tile-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span></button></figure>
+        <figure class="tile"><button class="tile-btn" type="button" data-lightbox-src="assets/galeria/olimpiada-inauguracion.webp"><picture><source type="image/webp" srcset="assets/galeria/olimpiada-inauguracion-400.webp 400w, assets/galeria/olimpiada-inauguracion-640.webp 640w" sizes="(max-width: 760px) 13rem, 22rem"><img src="assets/galeria/olimpiada-inauguracion.jpg" alt="Desfile de inauguración de la Olimpiada Diosamorsina 2026" width="1000" height="667" loading="lazy" decoding="async" draggable="false"></picture><span class="tile-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span></button></figure>
+        <figure class="tile"><button class="tile-btn" type="button" data-lightbox-src="assets/galeria/no-violencia-mujer.webp"><picture><source type="image/webp" srcset="assets/galeria/no-violencia-mujer-400.webp 400w, assets/galeria/no-violencia-mujer-640.webp 640w" sizes="(max-width: 760px) 13rem, 22rem"><img src="assets/galeria/no-violencia-mujer.jpg" alt="Estudiantes dirigen una dinámica contra la violencia hacia la mujer" width="1000" height="667" loading="lazy" decoding="async" draggable="false"></picture><span class="tile-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span></button></figure>
       </div></div>
 
       <div class="gallery-row"><div class="gallery-track">
-        <figure class="tile"><button class="tile-btn" type="button" data-lightbox-src="assets/galeria/desfile-escolar.webp" data-lightbox-caption="Escolta del colegio marchando en el desfile escolar de Ancón"><picture><source type="image/webp" srcset="assets/galeria/desfile-escolar-400.webp 400w, assets/galeria/desfile-escolar-640.webp 640w" sizes="(max-width: 760px) 13rem, 22rem"><img src="assets/galeria/desfile-escolar.jpg" alt="Escolta del colegio marchando en el desfile escolar de Ancón" width="1000" height="667" loading="lazy" decoding="async" draggable="false"></picture><span class="tile-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span></button></figure>
-        <figure class="tile"><button class="tile-btn" type="button" data-lightbox-src="assets/galeria/dia-del-folklore.webp" data-lightbox-caption="Formación y danzas por el Día del Folklore"><picture><source type="image/webp" srcset="assets/galeria/dia-del-folklore-400.webp 400w, assets/galeria/dia-del-folklore-640.webp 640w" sizes="(max-width: 760px) 13rem, 22rem"><img src="assets/galeria/dia-del-folklore.jpg" alt="Estudiantes con trajes típicos peruanos por el Día del Folklore" width="1000" height="667" loading="lazy" decoding="async" draggable="false"></picture><span class="tile-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span></button></figure>
-        <figure class="tile"><button class="tile-btn" type="button" data-lightbox-src="assets/galeria/reto-cubo-rubik.webp" data-lightbox-caption="Reto escolar de Cubo Rubik"><picture><source type="image/webp" srcset="assets/galeria/reto-cubo-rubik-400.webp 400w, assets/galeria/reto-cubo-rubik-640.webp 640w" sizes="(max-width: 760px) 13rem, 22rem"><img src="assets/galeria/reto-cubo-rubik.jpg" alt="Dos estudiantes resuelven cubos Rubik en el reto escolar" width="1000" height="667" loading="lazy" decoding="async" draggable="false"></picture><span class="tile-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span></button></figure>
-        <figure class="tile"><button class="tile-btn" type="button" data-lightbox-src="assets/galeria/baile-primaria.webp" data-lightbox-caption="Concurso de baile · Nivel Primaria"><picture><source type="image/webp" srcset="assets/galeria/baile-primaria-400.webp 400w, assets/galeria/baile-primaria-640.webp 640w" sizes="(max-width: 760px) 13rem, 22rem"><img src="assets/galeria/baile-primaria.jpg" alt="Estudiante de primaria baila ante sus compañeros en el concurso de baile" width="1000" height="667" loading="lazy" decoding="async" draggable="false"></picture><span class="tile-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span></button></figure>
-        <figure class="tile"><button class="tile-btn" type="button" data-lightbox-src="assets/galeria/banda-escolar.webp" data-lightbox-caption="Banda Escolar DEA · Primer puesto y tricampeones 2026"><picture><source type="image/webp" srcset="assets/galeria/banda-escolar-400.webp 400w, assets/galeria/banda-escolar-640.webp 640w" sizes="(max-width: 760px) 13rem, 22rem"><img src="assets/galeria/banda-escolar.jpg" alt="Banda escolar DEA, primer puesto en el concurso de bandas escolares 2026" width="1000" height="667" loading="lazy" decoding="async" draggable="false"></picture><span class="tile-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span></button></figure>
-        <figure class="tile"><button class="tile-btn" type="button" data-lightbox-src="assets/galeria/escolta-desfile-ancon.webp" data-lightbox-caption="Escolta DEA · Tricampeón distrital por el 152.º aniversario de Ancón 2026"><picture><source type="image/webp" srcset="assets/galeria/escolta-desfile-ancon-400.webp 400w, assets/galeria/escolta-desfile-ancon-640.webp 640w" sizes="(max-width: 760px) 13rem, 22rem"><img src="assets/galeria/escolta-desfile-ancon.jpg" alt="Escolta del Colegio Dios es Amor desfilando con sus gallardetes por el 152.º aniversario de Ancón" width="1000" height="666" loading="lazy" decoding="async" draggable="false"></picture><span class="tile-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span></button></figure>
+        <figure class="tile"><button class="tile-btn" type="button" data-lightbox-src="assets/galeria/desfile-escolar.webp"><picture><source type="image/webp" srcset="assets/galeria/desfile-escolar-400.webp 400w, assets/galeria/desfile-escolar-640.webp 640w" sizes="(max-width: 760px) 13rem, 22rem"><img src="assets/galeria/desfile-escolar.jpg" alt="Escolta del colegio marchando en el desfile escolar de Ancón" width="1000" height="667" loading="lazy" decoding="async" draggable="false"></picture><span class="tile-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span></button></figure>
+        <figure class="tile"><button class="tile-btn" type="button" data-lightbox-src="assets/galeria/dia-del-folklore.webp"><picture><source type="image/webp" srcset="assets/galeria/dia-del-folklore-400.webp 400w, assets/galeria/dia-del-folklore-640.webp 640w" sizes="(max-width: 760px) 13rem, 22rem"><img src="assets/galeria/dia-del-folklore.jpg" alt="Estudiantes con trajes típicos peruanos por el Día del Folklore" width="1000" height="667" loading="lazy" decoding="async" draggable="false"></picture><span class="tile-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span></button></figure>
+        <figure class="tile"><button class="tile-btn" type="button" data-lightbox-src="assets/galeria/reto-cubo-rubik.webp"><picture><source type="image/webp" srcset="assets/galeria/reto-cubo-rubik-400.webp 400w, assets/galeria/reto-cubo-rubik-640.webp 640w" sizes="(max-width: 760px) 13rem, 22rem"><img src="assets/galeria/reto-cubo-rubik.jpg" alt="Dos estudiantes resuelven cubos Rubik en el reto escolar" width="1000" height="667" loading="lazy" decoding="async" draggable="false"></picture><span class="tile-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span></button></figure>
+        <figure class="tile"><button class="tile-btn" type="button" data-lightbox-src="assets/galeria/baile-primaria.webp"><picture><source type="image/webp" srcset="assets/galeria/baile-primaria-400.webp 400w, assets/galeria/baile-primaria-640.webp 640w" sizes="(max-width: 760px) 13rem, 22rem"><img src="assets/galeria/baile-primaria.jpg" alt="Estudiante de primaria baila ante sus compañeros en el concurso de baile" width="1000" height="667" loading="lazy" decoding="async" draggable="false"></picture><span class="tile-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span></button></figure>
+        <figure class="tile"><button class="tile-btn" type="button" data-lightbox-src="assets/galeria/banda-escolar.webp"><picture><source type="image/webp" srcset="assets/galeria/banda-escolar-400.webp 400w, assets/galeria/banda-escolar-640.webp 640w" sizes="(max-width: 760px) 13rem, 22rem"><img src="assets/galeria/banda-escolar.jpg" alt="Banda escolar DEA, primer puesto en el concurso de bandas escolares 2026" width="1000" height="667" loading="lazy" decoding="async" draggable="false"></picture><span class="tile-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span></button></figure>
+        <figure class="tile"><button class="tile-btn" type="button" data-lightbox-src="assets/galeria/escolta-desfile-ancon.webp"><picture><source type="image/webp" srcset="assets/galeria/escolta-desfile-ancon-400.webp 400w, assets/galeria/escolta-desfile-ancon-640.webp 640w" sizes="(max-width: 760px) 13rem, 22rem"><img src="assets/galeria/escolta-desfile-ancon.jpg" alt="Escolta del Colegio Dios es Amor desfilando con sus gallardetes por el 152.º aniversario de Ancón" width="1000" height="666" loading="lazy" decoding="async" draggable="false"></picture><span class="tile-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span></button></figure>
       </div></div>
     </div>
   </section>
 
-  <!-- PROCESO DE ADMISIÓN EN 3 PASOS + VOCES DE FAMILIAS -->
+  <!-- PROCESO DE ADMISIÓN EN 3 PASOS -->
   <section id="proceso" class="journey" aria-labelledby="proceso-heading">
     <div class="container">
       <div class="journey-head">
         <p class="section-eyebrow">Admisión paso a paso</p>
         <h2 id="proceso-heading">¿Cómo postular a <em>Admisión 2027</em>?</h2>
-        <p>Un proceso claro, cercano y acompañado en cada etapa para que tomes la mejor decisión para tu familia.</p>
       </div>
-
-      <ol class="steps-grid" role="list">
-        <li class="step-card" data-accent="gold">
-          <figure class="step-media"><picture><source type="image/webp" srcset="assets/proceso/paso-registro-480.webp 480w, assets/proceso/paso-registro.webp 800w" sizes="(max-width: 980px) calc(100vw - 4rem), 24rem"><img src="assets/proceso/paso-registro.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></picture></figure>
-          <span class="step-num" aria-hidden="true">01</span>
-          <h3>Registra tus datos</h3>
-          <p>Completa el formulario de admisión o escríbenos por WhatsApp indicando el nivel y grado de interés.</p>
+      <ol class="steps" role="list">
+        <li class="step" data-accent="gold" style="--i:0">
+          <span class="step-num" aria-hidden="true">1</span>
+          <div><h3>Contáctanos</h3><p>Escríbenos por WhatsApp o llámanos.</p></div>
+          <svg class="icon step-icon" aria-hidden="true"><use href="#i-phone"></use></svg>
         </li>
-        <li class="step-card" data-accent="blue">
-          <figure class="step-media"><picture><source type="image/webp" srcset="assets/proceso/paso-visita-480.webp 480w, assets/proceso/paso-visita.webp 800w" sizes="(max-width: 980px) calc(100vw - 4rem), 24rem"><img src="assets/proceso/paso-visita.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></picture></figure>
-          <span class="step-num" aria-hidden="true">02</span>
-          <h3>Visita guiada y reunión</h3>
-          <p>Te invitamos a conocer nuestras aulas y patio en Ancón, revisar la propuesta educativa, pensiones y calendario.</p>
+        <li class="step" data-accent="blue" style="--i:1">
+          <span class="step-num" aria-hidden="true">2</span>
+          <div><h3>Visita el colegio</h3><p>Conoce las aulas, la propuesta y las pensiones.</p></div>
+          <svg class="icon step-icon" aria-hidden="true"><use href="#i-pin"></use></svg>
         </li>
-        <li class="step-card" data-accent="green">
-          <figure class="step-media"><picture><source type="image/webp" srcset="assets/proceso/paso-vacante-480.webp 480w, assets/proceso/paso-vacante.webp 800w" sizes="(max-width: 980px) calc(100vw - 4rem), 24rem"><img src="assets/proceso/paso-vacante.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></picture></figure>
-          <span class="step-num" aria-hidden="true">03</span>
-          <h3>Reserva tu vacante</h3>
-          <p>Realizamos la entrevista de bienvenida, validamos documentos y aseguramos el cupo para el año escolar 2027.</p>
+        <li class="step" data-accent="green" style="--i:2">
+          <span class="step-num" aria-hidden="true">3</span>
+          <div><h3>Reserva tu vacante</h3><p>Entrevista, documentos y cupo para el 2027.</p></div>
+          <svg class="icon step-icon" aria-hidden="true"><use href="#i-check"></use></svg>
         </li>
       </ol>
-
     </div>
   </section>
 
-  <!-- FORMULARIO DE ADMISIÓN -->
+  <!-- ADMISIÓN: LLAMAR O ESCRIBIR -->
   <section id="admision" class="admission" aria-labelledby="admision-heading">
     <div class="section-depth-layer section-depth-layer--admission" data-parallax="0.14" aria-hidden="true"></div>
-    <div class="container admission-grid">
-      <div class="admission-copy">
-        <p class="admission-kicker"><svg class="icon" aria-hidden="true"><use href="#i-burst"></use></svg>Vacantes limitadas · 2027</p>
-        <h2 id="admision-heading">Regístrate aquí y asegura la vacante de tu hijo para <em>Admisión 2027.</em></h2>
-        <p>Déjanos tus datos y nuestro equipo de admisión se comunicará contigo para enviarte la guía del proceso, costos y fechas disponibles de visita.</p>
-        <ul class="admission-points" role="list">
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Inicial, Primaria y Secundaria</li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Atención personalizada y visita guiada en Ancón</li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Respuesta rápida por teléfono o WhatsApp</li>
-        </ul>
-        <div class="admission-direct">
-          <a class="admission-call" href="tel:+51985791255">
-            <svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>
-            <span>¿Prefieres llamarnos?<strong>985 791 255</strong></span>
-          </a>
-          <a class="admission-wa" href="https://wa.me/51985791255?text=Hola%2C%20quisiera%20agendar%20una%20visita%20y%20recibir%20informaci%C3%B3n%20de%20Admisi%C3%B3n%202027." target="_blank" rel="noopener noreferrer">
-            <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
-            <span>Agendar visita por WhatsApp</span>
-          </a>
-        </div>
-      </div>
-
-      <div class="admission-card">
-        <form id="admission-form" novalidate aria-labelledby="form-step-title">
-          <div class="form-progress">
-            <p class="form-step-label">
-              <span class="form-step-number" id="form-step-number">1</span>
-              <span id="form-step-title">Datos del apoderado</span>
-              <span class="form-step-count" id="form-step-count">Paso 1 de 2</span>
-            </p>
-            <div class="form-bar" role="progressbar" aria-label="Progreso del formulario de admisión" aria-valuemin="1" aria-valuemax="2" aria-valuenow="1" id="form-progressbar">
-              <span id="form-bar"></span>
-            </div>
-          </div>
-
-          <p class="visually-hidden" id="form-live" role="status" aria-live="polite"></p>
-
-          <fieldset class="form-step" data-step="1">
-            <legend class="visually-hidden">Paso 1: datos del apoderado</legend>
-            <div class="form-grid">
-              <div class="field">
-                <label for="nombre">Nombre <span class="req" aria-hidden="true">*</span></label>
-                <input id="nombre" name="nombre" type="text" required autocomplete="given-name" enterkeyhint="next" placeholder="Ej. María" aria-describedby="nombre-error">
-                <p class="field-error" id="nombre-error">Ingresa tu nombre.</p>
-              </div>
-              <div class="field">
-                <label for="apellido">Apellido <span class="req" aria-hidden="true">*</span></label>
-                <input id="apellido" name="apellido" type="text" required autocomplete="family-name" enterkeyhint="next" placeholder="Ej. Quispe" aria-describedby="apellido-error">
-                <p class="field-error" id="apellido-error">Ingresa tu apellido.</p>
-              </div>
-              <div class="field field-wide">
-                <label for="celular">Celular (Perú) <span class="req" aria-hidden="true">*</span></label>
-                <input id="celular" name="celular" type="tel" required inputmode="numeric" autocomplete="tel-national" enterkeyhint="next" maxlength="11" placeholder="Ej. 985 791 255" aria-describedby="celular-error">
-                <p class="field-error" id="celular-error">Escribe tu celular de 9 dígitos; debe empezar con 9 (por ejemplo, 985 791 255).</p>
-              </div>
-            </div>
-            <div class="consent">
-              <input type="checkbox" id="consentimiento" name="consentimiento" required aria-describedby="consentimiento-error consentimiento-nota">
-              <label for="consentimiento">Acepto que el colegio me contacte para darme información de Admisión 2027. <span class="req" aria-hidden="true">*</span></label>
-              <p class="consent-note" id="consentimiento-nota">Usamos tus datos solo para este fin. <a href="privacidad.html">Lee nuestra política de privacidad</a>.</p>
-              <p class="field-error" id="consentimiento-error">Marca la casilla para que podamos contactarte.</p>
-            </div>
-            <button class="form-button" type="button" id="form-next">Siguiente paso<svg class="icon" aria-hidden="true"><use href="#i-arr"></use></svg></button>
-          </fieldset>
-
-          <fieldset class="form-step" data-step="2" hidden>
-            <legend class="visually-hidden">Paso 2: datos del estudiante</legend>
-            <div class="form-grid">
-              <div class="field field-wide">
-                <label for="estudiante">Nombres y apellidos del estudiante <span class="req" aria-hidden="true">*</span></label>
-                <input id="estudiante" name="estudiante" type="text" required enterkeyhint="next" placeholder="Ej. Mateo Quispe López" aria-describedby="estudiante-error">
-                <p class="field-error" id="estudiante-error">Escribe los nombres y apellidos del estudiante.</p>
-              </div>
-              <div class="field">
-                <label for="nivel">Nivel <span>(opcional)</span></label>
-                <div class="select-wrap">
-                  <select id="nivel" name="nivel">
-                    <option value="">Selecciona un nivel</option>
-                    <option value="Inicial">Inicial (3 a 5 años)</option>
-                    <option value="Primaria">Primaria (1.º a 6.º)</option>
-                    <option value="Secundaria">Secundaria (1.º a 5.º)</option>
-                  </select>
-                  <svg class="icon field-arrow" aria-hidden="true"><use href="#i-down"></use></svg>
-                </div>
-              </div>
-              <div class="field">
-                <label for="grado">Grado o edad <span>(opcional)</span></label>
-                <div class="select-wrap">
-                  <select id="grado" name="grado" aria-describedby="grado-error">
-                    <option value="">Selecciona grado o edad</option>
-                  </select>
-                  <svg class="icon field-arrow" aria-hidden="true"><use href="#i-down"></use></svg>
-                </div>
-                <p class="field-error" id="grado-error">Selecciona el grado.</p>
-              </div>
-            </div>
-            <div class="form-actions">
-              <button class="form-back" type="button" id="form-back"><svg class="icon" aria-hidden="true"><use href="#i-prev"></use></svg>Atrás</button>
-              <button class="form-button" type="submit" id="form-submit"><span id="form-submit-label">Enviar registro</span><svg class="icon" aria-hidden="true"><use href="#i-arr"></use></svg></button>
-            </div>
-            <p class="form-hint" id="form-submit-hint" hidden>Se abrirá WhatsApp con tus datos ya escritos. Solo tienes que tocar «Enviar».</p>
-            <div class="form-alert" id="form-error" role="alert" hidden>
-              <p><strong>No pudimos enviar tu registro.</strong> Revisa tu conexión e inténtalo otra vez, o envíanos tus datos por WhatsApp.</p>
-              <a class="form-alert-link" id="form-error-wa" href="https://wa.me/51985791255" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg>Enviar por WhatsApp</a>
-            </div>
-          </fieldset>
-        </form>
-
-        <div class="form-success" id="form-success" hidden tabindex="-1">
-          <span class="form-success-icon" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
-          <h3 id="form-success-title">¡Gracias por registrarte!</h3>
-          <p id="form-success-text"></p>
-          <div class="form-success-actions">
-            <a class="form-button form-wa-confirm" id="form-wa-link" href="https://wa.me/51985791255" target="_blank" rel="noopener noreferrer">
-              <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
-              <span id="form-wa-label">Enviar resumen por WhatsApp</span>
-            </a>
-            <button class="form-back" type="button" id="form-reset">Registrar a otro estudiante</button>
-          </div>
-        </div>
+    <div class="container admission-copy">
+      <p class="admission-kicker"><svg class="icon" aria-hidden="true"><use href="#i-burst"></use></svg>No te quedes sin tu vacante</p>
+      <h2 id="admision-heading">Asegura la vacante de tu hijo para <em>Admisión 2027.</em></h2>
+      <div class="admission-direct">
+        <a class="wa-button" href="https://wa.me/51985791255?text=Hola%2C%20me%20interesa%20la%20matr%C3%ADcula%202027%20en%20el%20Colegio%20Dios%20es%20Amor.%20%C2%BFMe%20pueden%20dar%20informaci%C3%B3n%3F" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg>Escribir por WhatsApp<span class="visually-hidden"> (se abre WhatsApp en una pestaña nueva)</span></a>
+        <a class="admission-call" href="tel:+51985791255"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>Llamar al 985 791 255</a>
       </div>
     </div>
   </section>
@@ -736,16 +485,18 @@
         <p>Más de 33 años formando niños y jóvenes en Inicial, Primaria y Secundaria en Ancón.</p>
       </div>
 
-      <div class="footer-contact-group">
-        <div class="footer-col footer-contact">
-          <h2>Contacto directo</h2>
-          <ul>
-            <li><a href="https://maps.app.goo.gl/gmK7zY9sxMQVYJSi7" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg><span>Mz. D, Lt. 8, Carlos Manuel Cox, Ancón<span class="visually-hidden"> (ver en Google Maps, se abre en una pestaña nueva)</span></span></a></li>
-            <li><a href="mailto:colegiodiosesamor@hotmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg><span>colegiodiosesamor@hotmail.com</span></a></li>
-            <li><a href="tel:+51985791255"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg><span><span class="visually-hidden">Llamar al </span>985 791 255</span></a></li>
-            <li><a href="https://wa.me/51985791255" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg><span>Escríbenos por WhatsApp<span class="visually-hidden"> (se abre en una pestaña nueva)</span></span></a></li>
-          </ul>
-        </div>
+      <div class="footer-contact">
+        <h2>Contacto directo</h2>
+        <ul>
+          <li><a href="https://maps.app.goo.gl/gmK7zY9sxMQVYJSi7" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg><span>Mz. D, Lt. 8, Carlos Manuel Cox, Ancón<span class="visually-hidden"> (ver en Google Maps, se abre en una pestaña nueva)</span></span></a></li>
+          <li><a href="mailto:colegiodiosesamor@hotmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg><span>colegiodiosesamor@hotmail.com</span></a></li>
+          <li><a href="tel:+51985791255"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg><span><span class="visually-hidden">Llamar al </span>985 791 255</span></a></li>
+          <li><a href="https://wa.me/51985791255" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg><span>Escríbenos por WhatsApp<span class="visually-hidden"> (se abre en una pestaña nueva)</span></span></a></li>
+        </ul>
+      </div>
+
+      <div class="footer-follow">
+        <h2>Síguenos</h2>
         <ul class="footer-social" aria-label="Redes sociales">
           <li><a href="https://web.facebook.com/iepdea" target="_blank" rel="noopener noreferrer" aria-label="Facebook (se abre en una pestaña nueva)"><svg class="icon" aria-hidden="true"><use href="#i-facebook"></use></svg></a></li>
           <li><a href="https://www.tiktok.com/@colegiodeaancon" target="_blank" rel="noopener noreferrer" aria-label="TikTok (se abre en una pestaña nueva)"><svg class="icon" aria-hidden="true"><use href="#i-tiktok"></use></svg></a></li>
@@ -757,11 +508,11 @@
     <div class="footer-bottom">
       <p>© 2026 Colegio Dios es Amor · Ancón, Lima – Perú</p>
       <nav class="footer-legal" aria-label="Enlaces legales">
+        <a href="privacidad.html">Política de Privacidad</a>
         <a class="footer-libro" href="libro-de-reclamaciones.html">
           <svg class="icon" aria-hidden="true"><use href="#i-book-open"></use></svg>
           <span>Libro de Reclamaciones</span>
         </a>
-        <a href="privacidad.html">Política de Privacidad</a>
       </nav>
     </div>
   </div>
@@ -773,10 +524,9 @@
 </a>
 
 <!-- MODAL NATIVO: LIGHTBOX DE GALERÍA -->
-<dialog class="lightbox-dialog" id="lightbox-dialog" closedby="any" aria-labelledby="lightbox-caption">
+<dialog class="lightbox-dialog" id="lightbox-dialog" closedby="any" aria-label="Foto ampliada">
   <div class="lightbox-frame">
     <div class="lightbox-bar">
-      <p class="lightbox-counter" id="lightbox-counter">1 / 17</p>
       <form method="dialog">
         <button class="dialog-close" type="submit" aria-label="Cerrar foto" autofocus>
           <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
@@ -789,53 +539,11 @@
       </button>
       <figure class="lightbox-figure">
         <img id="lightbox-img" alt="" width="1000" height="667" hidden>
-        <figcaption id="lightbox-caption"></figcaption>
       </figure>
       <button class="lightbox-nav lightbox-next" id="lightbox-next" type="button" aria-label="Foto siguiente">
         <svg class="icon" aria-hidden="true"><use href="#i-next"></use></svg>
       </button>
     </div>
-  </div>
-</dialog>
-
-<!-- MODAL NATIVO: EXTRANET / PORTAL DE FAMILIAS -->
-<dialog class="extranet-dialog" id="extranet-dialog" closedby="any" aria-labelledby="extranet-title">
-  <div class="extranet-box">
-    <div class="extranet-head">
-      <img src="assets/escudo-dios-es-amor.svg" alt="" width="40" height="51">
-      <div class="extranet-heading">
-        <p class="extranet-kicker">Extranet Dios es Amor</p>
-        <h2 id="extranet-title">¿Quién va a ingresar?</h2>
-      </div>
-      <form method="dialog">
-        <button class="dialog-close" type="submit" aria-label="Cerrar ventana de Extranet">
-          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
-        </button>
-      </form>
-    </div>
-    <div class="extranet-profiles">
-      <!-- Dirección de la intranet: cambiarla en estos dos enlaces cuando el colegio tenga su propio dominio. -->
-      <a class="extranet-card" href="https://asistenciaescolar-production-4d240145.up.railway.app/" autofocus>
-        <img src="assets/extranet/familias.webp" alt="" width="720" height="450" loading="lazy" decoding="async">
-        <span class="extranet-card-body">
-          <strong>Familias</strong>
-          <span class="extranet-card-text">Asistencia, boletas y Enfermería.</span>
-          <span class="extranet-card-cta">Ingresar con DNI</span>
-        </span>
-      </a>
-      <a class="extranet-card" href="https://asistenciaescolar-production-4d240145.up.railway.app/personal">
-        <img src="assets/extranet/personal.webp" alt="" width="720" height="450" loading="lazy" decoding="async">
-        <span class="extranet-card-body">
-          <strong>Personal del colegio</strong>
-          <span class="extranet-card-text">Notas, asistencia y entrevistas.</span>
-          <span class="extranet-card-cta">Ingresar con contraseña</span>
-        </span>
-      </a>
-    </div>
-    <a class="extranet-help" href="https://wa.me/51985791255?text=Hola%2C%20necesito%20ayuda%20con%20el%20acceso%20a%20la%20Extranet%20del%20Colegio%20Dios%20es%20Amor." target="_blank" rel="noopener noreferrer">
-      <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
-      <span>¿Problemas para ingresar? <u>Escríbenos</u></span>
-    </a>
   </div>
 </dialog>
 </body>

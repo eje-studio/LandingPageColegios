@@ -2,26 +2,27 @@
 name: Colegio Dios es Amor · Admisión 2027
 description: Landing institucional cálida y confiable, con los colores del escudo y fotos reales de la vida escolar.
 colors:
-  blue: "#0146cf"
-  blue-bright: "#0b5be8"
-  blue-deep: "#0634a0"
-  navy: "#0a1a4a"
-  night: "#06122f"
+  blue: "#142b57"
+  blue-bright: "#1b3767"
+  blue-deep: "#0e2143"
+  navy: "#0b1c3c"
+  night: "#061126"
   gold: "#fdc300"
   gold-soft: "#ffd84d"
   gold-deep: "#f2a900"
   gold-light: "#ffe597"
   green: "#08a24b"
   green-ink: "#067a3a"
-  whatsapp: "#0b7a37"
+  whatsapp: "#25d366"
+  whatsapp-ink: "#0b7a37"
   red: "#e3262f"
   error: "#b91c1c"
   paper: "#fbfcff"
   surface: "#ffffff"
-  ink: "#0a1a4a"
-  muted: "#3f4a66"
-  tint: "#eef3ff"
-  rule: "#d3dbee"
+  ink: "#0b1c3c"
+  muted: "#434c60"
+  tint: "#eef1f7"
+  rule: "#d5dbe7"
 typography:
   display:
     fontFamily: "Archivo, DM Sans, sans-serif"
@@ -79,16 +80,16 @@ Landing de admisión con la identidad del escudo: azul institucional profundo co
 ## Colors
 
 ### Primary
-- **Azul institucional** `#0146cf` y su escala (`blue-bright`, `blue-deep`, `navy`, `night`): fondos de portada, admisión y footer; enlaces y títulos en fondos claros.
+- **Azul marino del uniforme oscuro** `#142b57` y su escala (`blue-bright`, `blue-deep`, `navy`, `night`): fondos de portada, admisión y footer; enlaces y títulos en fondos claros.
 
 ### Secondary
 - **Dorado** `#fdc300`: botones principales (con texto `navy`), subrayados y detalles. **Sobre fondos azules nunca se usa dorado puro para texto pequeño**: se usa `gold-light` `#ffe597` (contraste ≥ 4.5:1).
 
 ### Tertiary
-- **Verde** `#08a24b`: confirmaciones y acentos de Secundaria. El botón de WhatsApp usa `whatsapp` `#0b7a37` para mantener 4.5:1 con texto blanco.
+- **Verde** `#08a24b`: confirmaciones y acentos de Secundaria. El botón de WhatsApp usa su verde, `whatsapp` `#25d366`: con texto va en `night`; `whatsapp-ink` es para texto verde sobre fondo claro.
 
 ### Neutral
-- `paper`, `tint` y `surface` para fondos claros; `muted` `#3f4a66` para texto secundario (≥ 7:1 sobre blanco).
+- `paper`, `tint` y `surface` para fondos claros; `muted` `#434c60` para texto secundario (≥ 7:1 sobre blanco).
 
 ### Named Rules
 - **Un color por nivel:** Inicial = dorado, Primaria = azul, Secundaria = verde.
@@ -120,13 +121,23 @@ Radios de 12 a 22 px en tarjetas e imágenes; píldora (`99px`) en botones y eti
 ### Buttons
 - Primario: píldora dorada con texto navy, 50 px de alto mínimo.
 - Secundario: píldora blanca con borde `rule`, texto `blue-deep`.
-- WhatsApp: verde `#0b7a37` con texto blanco.
+- WhatsApp: verde `#25d366` con texto `night`. El botón flotante palpita.
+- Extranet: píldora blanca con candado dorado; abre directamente el portal de familias.
 
-### Inputs / Fields
+### Inputs / Fields (Libro de Reclamaciones)
 Etiqueta visible encima, 52 px de alto en pantallas táctiles, error en rojo `#b91c1c` debajo del campo y con la indicación de cómo corregirlo.
 
-### Formulario de admisión
-Dos pasos: (1) datos del apoderado y consentimiento; (2) estudiante, nivel y grado. Solo muestra "¡Gracias!" después de un envío real. Sin servidor configurado, el envío se hace por WhatsApp y el botón lo dice.
+### Contacto de admisión
+Sin formulario: dos botones, WhatsApp (con el mensaje ya escrito) y llamar. «Consultar vacantes» de cada nivel abre WhatsApp con el nombre del nivel y usa su color; los talleres tienen su propio mensaje.
+
+### Propuesta educativa
+Cada tema tiene un solo color en el número, el borde, la barra y el marco de la foto. En computadora, una foto grande acompaña a la lista; en celular, cada tema es una tarjeta con su propia foto que se pasa de lado.
+
+### Talleres y galería
+Mosaico de fotos con solo el nombre del taller. Las fotos ampliadas no llevan número ni descripción: el cintillo ya la trae.
+
+### Admisión paso a paso
+Tres flechas encadenadas (dorado, azul, verde) que se pintan en orden; en celular apuntan hacia abajo.
 
 ## Do's and Don'ts
 
@@ -136,7 +147,7 @@ Dos pasos: (1) datos del apoderado y consentimiento; (2) estudiante, nivel y gra
 - Respetar `prefers-reduced-motion`; usar movimiento solo cuando el usuario actúa.
 
 ### Don't:
-- Animaciones infinitas (giros, pulsos, marquesinas) ni carruseles que avanzan solos sin control.
+- Animaciones infinitas, salvo el latido del botón de WhatsApp y la cinta del lema, ni carruseles que avanzan solos sin control.
 - Texto con degradado, brillos de color, cuadrículas decorativas.
 - Testimonios, cifras o precios inventados.
 - Dorado puro como color de texto sobre azul.

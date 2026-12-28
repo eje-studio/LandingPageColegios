@@ -14,11 +14,11 @@ HTML, CSS y JS puros (`index.html`, `styles.css`, `app.js`, `assets/`). Sin fram
 
 - **Principal:** padres, madres y apoderados de Ancón y Lima Norte que buscan colegio para Inicial, Primaria o Secundaria (Matrícula 2027). Navegan sobre todo desde el celular, muchas veces de gama media y con datos móviles.
 - **Muchos son adultos mayores** (abuelos y abuelas que acompañan la matrícula). Leen con dificultad textos pequeños y se pierden con interfaces que se mueven solas.
-- **Su tarea:** convencerse de que el colegio es ordenado, seguro y con valores, y luego consultar vacantes o agendar una visita guiada sin fricción (formulario, llamada o WhatsApp).
+- **Su tarea:** convencerse de que el colegio es ordenado, seguro y con valores, y luego consultar vacantes o agendar una visita guiada sin fricción (llamada o WhatsApp).
 
 ## Product Purpose
 
-Landing de admisión del Colegio Dios es Amor (Ancón, Lima, Perú). Debe transmitir confianza y respaldo, y convertir la visita en un contacto real del área de admisión. El éxito es un registro que llega al colegio, no solo un clic.
+Landing de admisión del Colegio Dios es Amor (Ancón, Lima, Perú). Debe transmitir confianza y respaldo, y convertir la visita en un contacto real del área de admisión. El éxito es una conversación que llega al colegio por WhatsApp o teléfono.
 
 ## Positioning
 
@@ -27,7 +27,7 @@ Landing de admisión del Colegio Dios es Amor (Ancón, Lima, Perú). Debe transm
 ## Operating Context
 
 - Este sitio es una **propuesta** que se presentará al colegio. Si la aceptan, llegarán las fotos originales y los datos oficiales.
-- Destino de los registros: **pendiente**. La propuesta es Google Sheets mediante Apps Script; mientras no exista, el formulario envía la solicitud por WhatsApp de forma explícita (ver `INTEGRACION-FORMULARIO.md`).
+- Sin formulario de admisión: los botones abren WhatsApp con el mensaje escrito o una llamada al colegio.
 - Canal principal del colegio: WhatsApp (985 791 255) y Facebook.
 
 ## Capabilities and Constraints
@@ -55,7 +55,7 @@ Landing de admisión del Colegio Dios es Amor (Ancón, Lima, Perú). Debe transm
 
 1. Confianza antes que espectáculo: cada elemento debe ayudar a un padre a decidir, no a impresionar.
 2. Nada que no sea verdad: ni testimonios, cifras ni precios inventados; lo supuesto se marca y se lista para confirmar.
-3. Ningún contacto perdido: el formulario solo agradece cuando el registro realmente salió.
+3. Ningún contacto perdido: WhatsApp y teléfono siempre a la mano, con el mensaje ya escrito.
 4. Legible para un abuelo con un celular de gama media.
 5. Lo real primero: fotos de la vida escolar del colegio, no imágenes genéricas.
 
@@ -63,5 +63,5 @@ Landing de admisión del Colegio Dios es Amor (Ancón, Lima, Perú). Debe transm
 
 - WCAG 2.2 AA como mínimo; texto principal con contraste alto (meta AAA en cuerpo de texto).
 - Texto base de 17–18 px en el celular, controles de 48 px o más, etiquetas siempre visibles.
-- Sin movimiento automático continuo; todo lo que se mueve se puede pausar y respeta `prefers-reduced-motion`.
+- Sin movimiento automático continuo; salvo la galería y la cinta del lema; la galería se detiene al pasar el mouse, tocarla o enfocarla, y todo respeta `prefers-reduced-motion`.
 - Diseño "nada futurista ni con demasiados efectos", pensado para adultos mayores.

@@ -1,7 +1,7 @@
 "use strict";
 
-// URL de recepción de la aplicación del Libro de Reclamaciones.
-const RECLAMACIONES_ENDPOINT = "";
+// La intranet recibe los reclamos. Vacía, el formulario queda deshabilitado.
+const RECLAMACIONES_ENDPOINT = "https://asistenciaescolar-production-4d240145.up.railway.app/api/reclamaciones";
 
 const libroFormulario = document.querySelector("#libro-formulario");
 const libroEnviar = document.querySelector("#libro-enviar");
@@ -21,6 +21,7 @@ const libroFechaFormato = new Intl.DateTimeFormat("es-PE", {
 });
 const libroMontoFormato = new Intl.NumberFormat("es-PE", { style: "currency", currency: "PEN" });
 const mensajesCorreo = {
+  sin_correo: "Guarda esta constancia ahora: no se envía una copia por correo.",
   enviado: "Se envió una copia de la constancia al correo que indicaste.",
   pendiente: "La copia por correo está pendiente. Puedes imprimir o guardar la constancia ahora.",
   fallido: "El envío por correo falló. Puedes imprimir o guardar la constancia ahora."
@@ -73,6 +74,9 @@ function mostrarConstancia(registro, datos) {
   document.querySelector("#libro-registro-codigo").textContent = registro.correlativo;
   libroRegistroFecha.textContent = libroFechaFormato.format(new Date(registro.registradoEn));
   document.querySelector("#libro-registro-nota").hidden = true;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(registro.venceEn)) {
+    document.querySelector("#libro-constancia-plazo").textContent = `Pendiente de atención. El colegio debe responder por escrito hasta el ${registro.venceEn.split("-").reverse().join("/")} (15 días hábiles).`;
+  }
   document.querySelector("#libro-constancia-correo").textContent = mensajesCorreo[registro.estadoCorreo];
 
   const contenedor = document.querySelector("#libro-constancia-datos");
@@ -117,6 +121,11 @@ function registroConfirmado(registro) {
     typeof registro.correlativo === "string" && registro.correlativo.trim().length > 0 &&
     formatoIsoConZona.test(registro.registradoEn) && Number.isFinite(Date.parse(registro.registradoEn)) &&
     Object.hasOwn(mensajesCorreo, registro.estadoCorreo);
+}
+
+function mostrarError(mensaje) {
+  libroError.textContent = mensaje;
+  libroError.hidden = false;
 }
 
 libroTipoDocumento.addEventListener("change", actualizarDocumento);
@@ -169,15 +178,19 @@ libroFormulario.addEventListener("submit", async (event) => {
       credentials: "omit",
       referrerPolicy: "no-referrer"
     });
+    const registro = await respuesta.json().catch(() => null);
+    // Estos avisos los escribe la intranet para la persona: qué dato corregir o cuándo volver a intentar.
+    if ([400, 429].includes(respuesta.status) && typeof registro?.message === "string") {
+      mostrarError(registro.message);
+      return;
+    }
     if (!respuesta.ok) throw new Error("Respuesta del servicio");
-    const registro = await respuesta.json();
     if (!registroConfirmado(registro)) throw new Error("Registro sin confirmar");
 
     ultimoIntento = undefined;
     mostrarConstancia(registro, datos);
   } catch {
-    libroError.textContent = "El registro está sin confirmar. Reintenta con los mismos datos.";
-    libroError.hidden = false;
+    mostrarError("No pudimos confirmar el registro. Vuelve a pulsar Registrar sin cambiar los datos: no se duplicará. Si sigue fallando, pide el libro físico en el colegio.");
   } finally {
     window.clearTimeout(timeout);
     libroEnviando = false;

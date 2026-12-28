@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#0a1a4a">
+  <meta name="theme-color" content="#0b1c3c">
   <meta name="description" content="Libro de Reclamaciones del Colegio Dios es Amor de Ancón.">
   <title>Libro de Reclamaciones · Colegio Dios es Amor</title>
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -17,7 +17,7 @@
 </head>
 <body class="libro-page">
 <a class="skip" href="#contenido">Ir al contenido principal</a>
-<p class="demo-notice">Propuesta de demostración. No es la página oficial del colegio y no recibe reclamos.</p>
+<p class="demo-notice">Propuesta de demostración. No es la página oficial del colegio: los envíos son de prueba y no tienen validez.</p>
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="index.html" aria-label="Colegio Dios es Amor de Ancón, volver a la portada">
@@ -30,7 +30,7 @@
 
 <main id="contenido" class="container legal libro" tabindex="-1">
   <h1>Libro de Reclamaciones</h1>
-  <p class="libro-intro legal-lead">Presenta un reclamo o una queja ante el colegio. Una vez registrado, podrás imprimir la hoja o guardarla como PDF y recibir una copia por correo.</p>
+  <p class="libro-intro legal-lead">Presenta un reclamo o una queja ante el colegio. El colegio te responderá por escrito en un máximo de 15 días hábiles. Al registrarlo podrás imprimir la hoja o guardarla como PDF.</p>
 
   <dl class="libro-proveedor" aria-label="Datos del proveedor">
     <div><dt>Razón social</dt><dd>CEGNE DIOS ES AMOR</dd></div>
@@ -47,7 +47,7 @@
     <p id="libro-registro-nota" class="libro-ayuda">La fecha y el número de hoja se confirman al registrar el reclamo o la queja.</p>
   </section>
 
-  <p id="libro-disponibilidad" class="libro-aviso" role="status">El envío en línea se habilitará cuando se conecte el servicio de recepción.</p>
+  <p id="libro-disponibilidad" class="libro-aviso" role="status">El envío en línea no está disponible. Pide el Libro de Reclamaciones físico en el colegio.</p>
 
   <form id="libro-formulario" class="libro-form" method="post" autocomplete="on">
     <p class="libro-ayuda">Los campos marcados con * son obligatorios.</p>
@@ -94,7 +94,7 @@
           <input id="libro-telefono" name="telefono" type="tel" required maxlength="30" autocomplete="tel">
         </div>
         <div class="field">
-          <label for="libro-correo">Correo para recibir la constancia *</label>
+          <label for="libro-correo">Correo para recibir la respuesta *</label>
           <input id="libro-correo" name="correo" type="email" required maxlength="254" autocomplete="email">
         </div>
         <div class="field field-wide">
@@ -165,7 +165,7 @@
       </div>
     </fieldset>
 
-    <p class="libro-ayuda">Usaremos tus datos para registrar tu caso, enviarte la constancia y atender tu solicitud.</p>
+    <p class="libro-ayuda">Usaremos tus datos solo para registrar y responder tu caso. Conservamos cada hoja al menos dos años, como pide la norma. <a href="privacidad.html">Política de privacidad</a></p>
     <p id="libro-error" class="form-alert" role="alert" hidden></p>
     <button type="submit" id="libro-enviar" class="form-button" disabled>Registrar</button>
   </form>
@@ -173,7 +173,7 @@
   <div id="libro-constancia" class="libro-constancia" hidden>
     <div id="libro-constancia-datos"></div>
     <h3>Observaciones y acciones del proveedor</h3>
-    <p>Pendiente de atención. El plazo de respuesta es de hasta 15 días hábiles.</p>
+    <p id="libro-constancia-plazo">Pendiente de atención. El plazo de respuesta es de hasta 15 días hábiles.</p>
     <p id="libro-constancia-correo" class="libro-aviso" role="status"></p>
     <button type="button" id="libro-imprimir" class="form-button">Imprimir o guardar en PDF</button>
   </div>
