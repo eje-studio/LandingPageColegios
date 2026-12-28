@@ -641,9 +641,23 @@ if (!reducedMotion.matches && "IntersectionObserver" in window) {
 }
 
 /* ---------- Encabezado: progreso de lectura ---------- */
+// El menú marca la sección que está a la altura de lectura; entre secciones sin enlace no marca nada.
+const navTargets = Array.from(document.querySelectorAll('#navegacion a[href^="#"]'))
+  .map((link) => ({ link, section: document.querySelector(link.getAttribute("href")) }))
+  .filter(({ section }) => section);
+function markCurrentSection() {
+  const line = window.innerHeight * 0.4;
+  navTargets.forEach(({ link, section }) => {
+    const rect = section.getBoundingClientRect();
+    if (rect.top <= line && rect.bottom > line) link.setAttribute("aria-current", "true");
+    else link.removeAttribute("aria-current");
+  });
+}
+
 let headerRaf = 0;
 function updateHeader() {
   headerRaf = 0;
+  markCurrentSection();
   const max = document.documentElement.scrollHeight - window.innerHeight;
   siteHeader.classList.toggle("is-scrolled", window.scrollY > 12);
   siteHeader.style.setProperty("--progress", max > 0 ? Math.min(1, window.scrollY / max).toFixed(4) : "0");
@@ -688,18 +702,25 @@ if (!reducedMotion.matches && "IntersectionObserver" in window) {
   });
 }
 
-/* ---------- Pasos de admisión y vacante: el efecto se repite cada vez que se ven ---------- */
+/* ---------- Efectos que se repiten cada vez que se ven: títulos con sol, pasos y vacante ---------- */
 if (!reducedMotion.matches && "IntersectionObserver" in window) {
-  const replayObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) entry.target.classList.remove("is-in");
-      else if (entry.intersectionRatio >= 0.35) entry.target.classList.add("is-in");
+  function replayWhenSeen(selector, ready, on, options) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) entry.target.classList.remove(on);
+        else if (entry.intersectionRatio >= options.ratio) entry.target.classList.add(on);
+      });
+    }, { threshold: [0, options.ratio], rootMargin: options.margin || "0px" });
+    document.querySelectorAll(selector).forEach((element) => {
+      element.classList.add(ready);
+      observer.observe(element);
     });
-  }, { threshold: [0, 0.35] });
-  document.querySelectorAll(".steps, .admission").forEach((element) => {
-    element.classList.add("is-ready");
-    replayObserver.observe(element);
-  });
+  }
+  replayWhenSeen(".steps, .admission", "is-ready", "is-in", { ratio: 0.35 });
+  replayWhenSeen(
+    ".niveles-head, .numbers-head, .proposal-head-title, .workshops-head, .gallery-head, .journey-head",
+    "sun-ready", "sun-on", { ratio: 0.6, margin: "0px 0px -8% 0px" }
+  );
 }
 
 /* ---------- Talleres y niveles: ampliar foto ---------- */

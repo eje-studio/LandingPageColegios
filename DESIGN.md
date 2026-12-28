@@ -142,6 +142,9 @@ Tres flechas encadenadas (dorado, azul, verde) que se pintan en orden; en celula
 ### Vacante
 Es la única sección dorada: un sol con rayos sale desde abajo, el título va en azul noche y «Regístrate aquí» dentro de un bloque. El botón de WhatsApp late.
 
+### Títulos y menú
+El sol de cada título sale y abre sus rayos, y luego se pinta el resaltador dorado; se repite cada vez que el título vuelve a verse. El menú marca en dorado la sección que se está leyendo.
+
 ### Cursor sobre las fotos
 Niveles, talleres, propuesta y galería comparten el mismo efecto: borde de color, acercamiento, lupa y luz que sigue al cursor.
 
